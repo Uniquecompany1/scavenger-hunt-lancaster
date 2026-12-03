@@ -58,6 +58,15 @@
   button.ghost{background:transparent; color:var(--muted); border:none; font-weight:600; font-size:14.5px;}
   button:disabled{opacity:.45;}
   button.small{width:auto; display:inline-block; padding:8px 14px; font-size:14px; margin:4px 2px;}
+  /* Show Me the Dough ATM */
+  .atm{position:relative; background:linear-gradient(180deg,#2b3a55,#1d2942); border-radius:16px; padding:16px; margin:14px 0; color:#fff; overflow:hidden;}
+  .atm-screen{background:#0e1626; border:2px solid #41527a; border-radius:10px; padding:10px 12px; text-align:center; font-weight:800; font-size:20px; letter-spacing:.5px; color:#7be3a8;}
+  .atm-slot{height:10px; background:#0e1626; border-radius:5px; margin:12px 24px 4px; box-shadow:inset 0 2px 4px rgba(0,0,0,.8);}
+  .atm-bills{display:flex; gap:6px; justify-content:center; margin-top:10px; min-height:44px;}
+  .atm-bill{width:52px; height:34px; border-radius:5px; background:linear-gradient(135deg,#3f9e63,#2f7d4c); border:2px dashed rgba(255,255,255,.55); color:#eafff2; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; opacity:.18; transform:scale(.92);}
+  .atm-bill.full{opacity:1; transform:scale(1); transition:opacity .3s, transform .3s;}
+  .bill-fly{position:absolute; left:50%; top:-70px; width:110px; height:64px; margin-left:-55px; border-radius:8px; background:linear-gradient(135deg,#46b96e,#2f7d4c); border:2px solid #eafff2; color:#fff; font-weight:900; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,.35); z-index:5; animation:billDrop .9s ease-in forwards;}
+  @keyframes billDrop{0%{transform:translateY(0) rotate(-8deg); opacity:0;} 15%{opacity:1;} 70%{transform:translateY(120px) rotate(3deg) scale(1);} 100%{transform:translateY(150px) rotate(0deg) scale(.45); opacity:0;}}
   .feedback{border-radius:10px; padding:12px 14px; margin:12px 0; font-weight:600; display:none;}
   .feedback.good{display:block; background:#e6f4ea; color:var(--good);}
   .feedback.bad{display:block; background:#fdecea; color:var(--bad);}
@@ -501,6 +510,7 @@
       pizza: {},            // teamId -> {found:{idx:dataUrl}, code, redeemed, bonusAwarded, pointsAwarded}
       quiz: {},             // teamId -> {missionId: {idx, earned, finished}}
       nocap: {},            // teamId -> {videoSubmitted:bool, scored:bool}
+      royal: {},            // teamId -> {arrived:bool, photoSubmitted:bool, judged:bool}
       sabotages: [],        // {id,targetTeamId,status,ts,proofs:{key:{url,type,ts}}}
       announcements: (H.seedAnnouncements||[]).map(function(a,i){
         return { id:"seed_"+i, type:a.type, text:a.text, fullscreen:!!a.fullscreen, hidden:false, ts:nowISO() };
@@ -541,6 +551,7 @@
   function teamById(id){ for (var i=0;i<DB.teams.length;i++) if (DB.teams[i].id===id) return DB.teams[i]; return null; }
   function myTeam(){ return session.teamId ? teamById(session.teamId) : null; }
   function missionById(id){ for (var i=0;i<DB.missions.length;i++) if (DB.missions[i].id===id) return DB.missions[i]; return null; }
+  function visibleMissions(){ return DB.missions.filter(function(m){ return m.enabled !== false; }); }
   function missionIndex(id){ for (var i=0;i<DB.missions.length;i++) if (DB.missions[i].id===id) return i; return -1; }
   function submissionsFor(teamId, missionId){
     return DB.submissions.filter(function(s){ return s.teamId===teamId && (!missionId || s.missionId===missionId); });
@@ -579,6 +590,7 @@
   /* ---------- answer matching (same fuzzy rules as v1) ---------- */
   function norm(s){
     return (s||"").toLowerCase().trim()
+      .replace(/\.00(?=\s|$)/g,"")
       .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"]/g," ")
       .replace(/\s+/g," ").trim()
       .replace(/^(the|a|an) /,"");
@@ -599,7 +611,9 @@
     for (var i=0;i<answers.length;i++){
       var a = norm(answers[i]);
       if (val === a) return true;
+      if (/^\d+$/.test(a)) continue;   /* pure-number answers stay exact */
       if (a.length >= 5 && editDist(val, a) <= 1) return true;
+      if (a.length >= 9 && editDist(val, a) <= 2) return true;
       if (a.length >= 6 && (val.indexOf(a) > -1 || a.indexOf(val) > -1)) return true;
     }
     return false;
@@ -670,7 +684,7 @@
     var t = myTeam();
     document.getElementById("teamLabel").textContent = t ? (t.icon || "🥨") + " " + t.name : "Team";
     var bl = document.getElementById("burstLabel");
-    if (bl) bl.textContent = DB.missions.reduce(function(a, m){ return a + m.points; }, 0) + " POINTS UP FOR GRABS!";
+    if (bl) bl.textContent = visibleMissions().reduce(function(a, m){ return a + m.points; }, 0) + " POINTS UP FOR GRABS!";
     var sn = document.getElementById("scoreNow");
     var newPts = t ? t.points : 0;
     if (window._shownScore !== undefined && newPts > window._shownScore){
@@ -921,7 +935,7 @@
     return found ? total : undefined;
   }
   function allMissionsDone(teamId){
-    return DB.missions.every(function(m){ return missionEarned(teamId, m.id) !== undefined; });
+    return visibleMissions().every(function(m){ return missionEarned(teamId, m.id) !== undefined; });
   }
 
   function renderMain(){
@@ -937,17 +951,17 @@
     if (t && tb){
       var dotCols = ["#ff5964", "#12b5a5", "#ffb627", "#4ea8ff", "#7b2cbf"];
       var doneCount = 0;
-      var dots = DB.missions.map(function(m, i){
+      var dots = visibleMissions().map(function(m, i){
         var d = missionEarned(t.id, m.id) !== undefined;
         if (d) doneCount++;
         return "<span class='dot" + (d ? " done" : "") + "'" + (d ? " style='background:" + dotCols[i % 5] + "'" : "") + ">" + (d ? "✓" : "") + "</span>";
       }).join("");
-      tb.innerHTML = "<div class='trail'><div class='tlabel'>🗺️ Your adventure trail — " + doneCount + " of " + DB.missions.length + " stops stamped</div><div class='dots'>" + dots + "</div></div>";
+      tb.innerHTML = "<div class='trail'><div class='tlabel'>🗺️ Your adventure trail — " + doneCount + " of " + visibleMissions().length + " stops stamped</div><div class='dots'>" + dots + "</div></div>";
     } else if (tb) tb.innerHTML = "";
     var list = document.getElementById("missionList");
     list.innerHTML = "";
     var locked = t && !!activeSabotageFor(t.id);
-    DB.missions.forEach(function(m, i){
+    visibleMissions().forEach(function(m, i){
       var earned = t ? missionEarned(t.id, m.id) : undefined;
       var card = document.createElement("div");
       card.className = "mission-card" + (earned !== undefined ? " done" : "");
@@ -1031,7 +1045,7 @@
     if (!ranked.length) html += "<div class='card center'><p class='muted'>No teams played this hunt.</p></div>";
     var mine = myTeam();
     if (mine){
-      var stampedCount = DB.missions.filter(function(m){ return missionEarned(mine.id, m.id) !== undefined; }).length;
+      var stampedCount = visibleMissions().filter(function(m){ return missionEarned(mine.id, m.id) !== undefined; }).length;
       html += "<div class='cert'><div class='cert-icon'>" + esc(mine.icon || "🥨") + "</div>" +
         "<div class='smallcaps'>Official Lancaster Adventurer</div>" +
         "<h3>" + esc(mine.name) + "</h3>" +
@@ -1110,7 +1124,7 @@
   function openMission(id){
     var m = missionById(id);
     var t = myTeam();
-    if (!m || !t) return;
+    if (!m || !t || m.enabled === false) return;
     var body = document.getElementById("missionBody");
     body.innerHTML = "";
     var card = document.createElement("div");
@@ -1128,6 +1142,9 @@
       case "pizza":  renderPizza(m, card, t, earned); break;
       case "nocap":  renderNoCap(m, card, t, earned); break;
       case "checkin": renderCheckin(m, card, t, earned); break;
+      case "report": renderReport(m, card, t, earned); break;
+      case "reward": renderReward(m, card, t, earned); break;
+      case "royal":  renderRoyal(m, card, t, earned); break;
       default:       renderPhotoLike(m, card, t, earned, false);
     }
     show("screen-mission");
@@ -1158,7 +1175,7 @@
     var html = missionHeadHTML(m, earned) +
       "<p><strong>Check in:</strong> text your team name to your host at " +
       "<a href='sms:" + H.hostPhoneText + "?&body=" + encodeURIComponent(t.name) + "'>" +
-      H.hostPhoneDisplay + "</a> and check in with your host in person before starting.</p>";
+      H.hostPhoneDisplay + "</a>. That number is also your help line during the hunt.</p>";
     if (earned === undefined) html += "<button id='infoDone'>We assigned our roles — start the hunt</button>";
     card.innerHTML = html;
     var btn = card.querySelector("#infoDone");
@@ -1202,6 +1219,81 @@
     });
   }
 
+  /* ---------- report (team types an answer, e.g. minutes taken) ---------- */
+  function renderReport(m, card, t, earned){
+    var html = missionHeadHTML(m, earned);
+    if (earned !== undefined){
+      var subs = submissionsFor(t.id, m.id);
+      if (subs.length) html += "<p class='muted'>Your answer: <strong>" + esc(subs[subs.length - 1].text || "") + "</strong></p>";
+      card.innerHTML = html; return;
+    }
+    html += "<label for='repInput'>" + esc(m.reportLabel || "Your answer") + "</label>" +
+      "<input type='number' id='repInput' min='0' inputmode='numeric' placeholder='Minutes'>" +
+      "<button id='repSubmit'>" + esc(m.reportButton || ("Submit — claim " + m.points + " pts")) + "</button>";
+    card.innerHTML = html;
+    card.querySelector("#repSubmit").addEventListener("click", function(){
+      var v = card.querySelector("#repInput").value.trim();
+      if (!v){ card.querySelector("#repInput").focus(); return; }
+      awardPoints(t, m.points, "Mission: " + m.title);
+      addSubmission({ teamId: t.id, missionId: m.id, kind: "text", type: "Text", media: [],
+        text: (m.reportLabel || "Answer") + " " + v, points: m.points, meta: { completesMission: true } });
+      finishMission("Mission complete! +" + m.points + " points.");
+    });
+  }
+
+  /* ---------- reward (photo, then a redeem screen with a count) ---------- */
+  function renderReward(m, card, t, earned){
+    var rw = m.reward || {};
+    function rewardBlock(){
+      var red = submissionsFor(t.id, m.id).filter(function(s){ return s.kind === "reward"; })[0];
+      var h = "<div class='big-warning'>🎉 REWARD UNLOCKED</div>" +
+        (rw.image ? "<img src='" + esc(rw.image) + "' alt='Reward' style='width:100%;border-radius:12px;margin:10px 0;'>" : "") +
+        "<p><strong>" + esc(rw.text || "Show this screen to redeem your reward.") + "</strong></p>";
+      if (red){
+        h += "<p class='muted'>✓ Redeemed — " + esc(red.text || "") + "</p>";
+      } else {
+        h += "<div id='rwZone'><button id='rwRedeem'>Redeem</button></div>";
+      }
+      return h;
+    }
+    function wireRedeem(){
+      var b = card.querySelector("#rwRedeem");
+      if (!b) return;
+      b.addEventListener("click", function(){
+        var zone = card.querySelector("#rwZone");
+        zone.innerHTML = "<label for='rwCount'>" + esc(rw.countQuestion || "How many did you receive?") + "</label>" +
+          "<input type='number' id='rwCount' min='0' inputmode='numeric' placeholder='0'>" +
+          "<button id='rwConfirm'>Confirm</button>";
+        card.querySelector("#rwConfirm").addEventListener("click", function(){
+          var v = card.querySelector("#rwCount").value.trim();
+          if (!v){ card.querySelector("#rwCount").focus(); return; }
+          addSubmission({ teamId: t.id, missionId: m.id, kind: "reward", type: "Text", media: [],
+            text: v + " received", points: 0, meta: {} });
+          saveDB(); openMission(m.id);
+        });
+      });
+    }
+    var html = missionHeadHTML(m, earned);
+    if (earned !== undefined){
+      html += "<p class='muted'>Your submission:</p>" +
+        submissionsFor(t.id, m.id).map(function(s){
+          return (s.media || []).map(function(u){ return mediaTag(u, s.type); }).join("");
+        }).join("") + rewardBlock();
+      card.innerHTML = html; wireRedeem(); return;
+    }
+    html += "<div id='upR'></div><button id='rwSubmit' disabled>Submit photo — claim " + m.points + " pts</button>";
+    card.innerHTML = html;
+    var up = mountUploader(card.querySelector("#upR"), "image/*", "📷 Tap to take or upload your photo");
+    up._onchange = function(){ card.querySelector("#rwSubmit").disabled = !up._urls.length; };
+    card.querySelector("#rwSubmit").addEventListener("click", function(){
+      awardPoints(t, m.points, "Mission: " + m.title);
+      addSubmission({ teamId: t.id, missionId: m.id, kind: "photo", type: "Photo", media: up._urls.slice(),
+        text: "", points: m.points, meta: { completesMission: true } });
+      saveDB(); confettiBurst(70);
+      openMission(m.id);
+    });
+  }
+
   /* ---------- video (self-reported) ---------- */
   function renderVideo(m, card, t, earned){
     var html = missionHeadHTML(m, earned);
@@ -1237,9 +1329,13 @@
       card.innerHTML = html; return;
     }
     var q = qs[st.idx];
-    html += "<p class='muted'>Question " + (st.idx + 1) + " of " + qs.length +
-      " · ATM so far: $" + (st.earned * 10) + " of $600</p>" +
-      "<div style='font-size:22px;'>" + "💵".repeat(Math.max(0, st.earned / 10)) + "</div>" +
+    var billsIn = Math.round(st.earned / 10);
+    var billsHtml = "";
+    for (var bi = 0; bi < qs.length; bi++)
+      billsHtml += "<div class='atm-bill" + (bi < billsIn ? " full" : "") + "'>$100</div>";
+    html += "<p class='muted'>Question " + (st.idx + 1) + " of " + qs.length + "</p>" +
+      "<div class='atm'><div class='atm-screen'>ATM · $" + (st.earned * 10) + " of $600</div>" +
+      "<div class='atm-slot'></div><div class='atm-bills'>" + billsHtml + "</div></div>" +
       "<p><strong>" + esc(q.q) + "</strong></p>" +
       "<label for='qInput'>Your answer ($100 of dough if you're right)</label>" +
       "<input type='text' id='qInput' autocomplete='off'>" +
@@ -1247,8 +1343,13 @@
       "<button id='qBtn'>Submit answer</button>" +
       "<button class='ghost' id='qSkip'>Skip this question</button>";
     card.innerHTML = html;
-    function advance(gained){
-      st.earned += gained; st.idx++;
+    var graded = false;
+    function lockButtons(){
+      var b1 = card.querySelector("#qBtn"), b2 = card.querySelector("#qSkip");
+      if (b1) b1.disabled = true;
+      if (b2) b2.disabled = true;
+    }
+    function moveOn(){
       if (st.idx >= qs.length){
         st.finished = true;
         awardPoints(t, st.earned, "Mission: " + m.title);
@@ -1260,16 +1361,36 @@
       } else { saveDB(); openMission(m.id); }
     }
     card.querySelector("#qBtn").addEventListener("click", function(){
+      if (graded) return;
       var v = card.querySelector("#qInput").value;
       var fb = card.querySelector("#qFb");
       if (isCorrect(v, q.answers)){
+        graded = true; lockButtons();
+        /* record and save immediately — leaving mid-quiz keeps progress */
+        st.earned += 10; st.idx++; saveDB();
         fb.className = "feedback good"; fb.textContent = "Correct! A $100 bill goes in. +10 points.";
-        setTimeout(function(){ advance(10); }, 750);
+        var atm = card.querySelector(".atm");
+        if (atm){
+          var fly = document.createElement("div");
+          fly.className = "bill-fly"; fly.textContent = "$100";
+          atm.appendChild(fly);
+          var bills = atm.querySelectorAll(".atm-bill");
+          var next = atm.querySelector(".atm-bill:not(.full)");
+          if (next) setTimeout(function(){ next.classList.add("full"); }, 800);
+          var scr = atm.querySelector(".atm-screen");
+          if (scr) setTimeout(function(){ scr.textContent = "ATM · $" + (st.earned * 10) + " of $600"; }, 800);
+        }
+        setTimeout(moveOn, 1000);
       } else {
         fb.className = "feedback bad"; fb.textContent = "Not quite — try again, or skip.";
       }
     });
-    card.querySelector("#qSkip").addEventListener("click", function(){ advance(0); });
+    card.querySelector("#qSkip").addEventListener("click", function(){
+      if (graded) return;
+      graded = true; lockButtons();
+      st.idx++; saveDB();
+      moveOn();
+    });
   }
 
   /* ---------- Juice Box BINGO ---------- */
@@ -1508,6 +1629,76 @@
         meta: { completesMission: true } });
       finishMission("Submitted! +" + m.points + " points.");
     });
+  }
+
+  /* ---------- Prince Charming: arrival → story → photo → royal verdict ---------- */
+  function renderRoyal(m, card, t, earned){
+    var rw = m.royal || { story: [], selection: [], challenge: [], verdicts: [] };
+    DB.royal = DB.royal || {};
+    DB.royal[t.id] = DB.royal[t.id] || { arrived: false, photoSubmitted: false, judged: false };
+    var st = DB.royal[t.id];
+    var html = missionHeadHTML(m, earned);
+    if (earned !== undefined){
+      var vs = submissionsFor(t.id, m.id).filter(function(s){ return s.kind === "royal-verdict"; })[0];
+      html += "<p class='muted'>Your submission:</p>" +
+        submissionsFor(t.id, m.id).map(function(s){
+          return (s.media || []).map(function(u){ return mediaTag(u, s.type); }).join("");
+        }).join("") +
+        (vs ? "<p><strong>The Royal Court's verdict:</strong> " + esc(vs.text) + "</p>" : "");
+      card.innerHTML = html; return;
+    }
+    if (!st.arrived){
+      html += "<button id='royalArrive' class='goldbtn'>📍 WE'VE ARRIVED!</button>" +
+        "<p class='muted center'>Tap this when your team is at People &amp; Things, 17 N. Prince Street (2nd floor). The royal challenge is revealed once you arrive.</p>";
+      card.innerHTML = html;
+      card.querySelector("#royalArrive").addEventListener("click", function(){
+        st.arrived = true; saveDB(); openMission(m.id);
+      });
+      return;
+    }
+    if (!st.photoSubmitted){
+      html += "<p><span class='pill done'>✓ Checked in — WE'VE ARRIVED</span></p>" +
+        (rw.story || []).map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("") +
+        (rw.selection || []).map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("") +
+        (rw.challenge || []).map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("") +
+        "<div id='upRoyal'></div>" +
+        "<button id='royalSubmit' disabled>" + esc(rw.submitButton || "PRESENT TO THE ROYAL COURT!") + "</button>";
+      card.innerHTML = html;
+      var up = mountUploader(card.querySelector("#upRoyal"), "image/*", "📷 Tap to take or upload the outfit photo");
+      up._onchange = function(){ card.querySelector("#royalSubmit").disabled = !up._urls.length; };
+      card.querySelector("#royalSubmit").addEventListener("click", function(){
+        st.photoSubmitted = true;
+        addSubmission({ teamId: t.id, missionId: m.id, kind: "photo", type: "Photo", media: up._urls.slice(),
+          text: "Prince Charming outfit photo — presented to the Royal Court", points: 0,
+          meta: { completesMission: false } });
+        saveDB(); openMission(m.id);
+      });
+      return;
+    }
+    if (!st.judged){
+      html += "<p><strong>👑 The Royal Court has received your outfit. Judgment time!</strong></p>" +
+        "<p class='muted'>Read each verdict's criteria honestly and pick the one your outfit truly earned. Your host sees your photo and can adjust points if the Court was too kind — or too cruel.</p>" +
+        (rw.verdicts || []).map(function(v){
+          return "<div class='notice-card'><p><strong>" + esc(v.title) + "</strong></p>" +
+            "<p>" + esc(v.text) + "</p>" +
+            "<p class='muted'>" + esc(v.criteria) + "</p>" +
+            "<button class='small secondary' data-verdict='" + esc(v.key) + "'>This is our verdict</button></div>";
+        }).join("");
+      card.innerHTML = html;
+      card.querySelectorAll("[data-verdict]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var v = (rw.verdicts || []).filter(function(x){ return x.key === b.getAttribute("data-verdict"); })[0];
+          if (!v) return;
+          st.judged = true;
+          awardPoints(t, v.points, "Mission: " + m.title + " (" + v.title + ")");
+          addSubmission({ teamId: t.id, missionId: m.id, kind: "royal-verdict", type: "Text", media: [],
+            text: v.title, points: v.points, meta: { completesMission: true } });
+          finishMission(v.title + "\n\n" + v.text);
+        });
+      });
+      return;
+    }
+    card.innerHTML = html + "<p class='muted'>Presented to the Royal Court and judged.</p>";
   }
 
   /* ================================================================
@@ -1772,7 +1963,7 @@
         if (!t || !confirm("Delete team '" + t.name + "' and all of its submissions and progress?")) return;
         DB.teams = DB.teams.filter(function(x){ return x.id !== id; });
         DB.submissions = DB.submissions.filter(function(x){ return x.teamId !== id; });
-        delete DB.bingo[id]; delete DB.pizza[id]; delete DB.quiz[id]; delete DB.nocap[id];
+        delete DB.bingo[id]; delete DB.pizza[id]; delete DB.quiz[id]; delete DB.nocap[id]; delete DB.royal[id];
         DB.sabotages = DB.sabotages.filter(function(x){ return x.targetTeamId !== id; });
         if (session.teamId === id){ session.teamId = null; saveSession(); }
         saveDB(); renderAdminTab("points");
@@ -1796,15 +1987,20 @@
 
   /* ---------- Admin: Missions ---------- */
   function renderAdminMissions(body){
-    var html = "<div class='admin-card'><h3>" + DB.missions.length + " missions · drag to reorder</h3>" +
+    var onCount = visibleMissions().length;
+    var html = "<div class='admin-card'><h3>" + DB.missions.length + " missions · " + onCount + " on · drag to reorder</h3>" +
+      "<p class='muted'>Use the On/Off toggle to hide a mission from teams — handy when a stop is closed on a given day. Teams only see missions that are on.</p>" +
       "<button id='addMissionBtn'>Add Mission</button>";
     DB.missions.forEach(function(m, i){
+      var off = m.enabled === false;
       html += "<div class='feed-item' draggable='true' data-drag='" + m.id + "'>" +
-        "<span class='drag-handle'>☰</span> <strong>" + (i + 1) + ". " + esc(m.title) + "</strong><br>" +
+        "<span class='drag-handle'>☰</span> <strong>" + (i + 1) + ". " + esc(m.title) + "</strong>" +
+        (off ? " <span class='pill' style='background:#c0392b;color:#fff;'>OFF — hidden from teams</span>" : "") + "<br>" +
         "<span class='muted'>" + esc(excerpt((m.body || []).join(" "), 90)) + "</span><br>" +
         "<span class='pill pts'>☆ " + m.points + " pts</span> <span class='pill type'>" + esc(m.type) + "</span>" +
         (m.restroom ? " <span class='pill gold'>Restroom</span>" : "") +
-        "<br><button class='mini-btn secondary' data-view='" + m.id + "'>👁 View</button>" +
+        "<br><button class='mini-btn " + (off ? "danger-outline" : "secondary") + "' data-toggle='" + m.id + "'>" + (off ? "⚪ Turn ON" : "🟢 On — tap to turn off") + "</button>" +
+        "<button class='mini-btn secondary' data-view='" + m.id + "'>👁 View</button>" +
         "<button class='mini-btn secondary' data-edit='" + m.id + "'>✏️ Edit</button>" +
         "<button class='mini-btn danger-outline' data-del='" + m.id + "'>🗑 Delete</button>" +
         "<button class='mini-btn secondary' data-up='" + m.id + "'>↑ Up</button>" +
@@ -1816,6 +2012,14 @@
       var m = { id: uid("m"), type: "Photo", control: "photo", title: "New Mission", points: 10,
                 body: ["Describe the mission here."] };
       DB.missions.push(m); saveDB(); openMissionEditor(m.id);
+    });
+    body.querySelectorAll("[data-toggle]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var m = missionById(b.getAttribute("data-toggle"));
+        if (!m) return;
+        m.enabled = (m.enabled === false) ? true : false;
+        saveDB(); renderAdminTab("missions");
+      });
     });
     body.querySelectorAll("[data-view]").forEach(function(b){
       b.addEventListener("click", function(){ openMissionViewer(b.getAttribute("data-view")); });
@@ -1888,7 +2092,7 @@
   function openMissionEditor(id){
     var m = missionById(id);
     if (!m) return;
-    var controls = ["info", "photo", "photo2", "video", "quiz", "bingo", "pizza", "nocap", "checkin"];
+    var controls = ["info", "photo", "photo2", "video", "quiz", "bingo", "pizza", "nocap", "checkin", "report", "reward", "royal"];
     var html = "<div class='smallcaps'>Edit mission</div><h2>" + esc(m.title) + "</h2>" +
       "<label>Title</label><input type='text' id='meTitle' value='" + esc(m.title) + "'>" +
       "<label>Points</label><input type='number' id='mePoints' value='" + m.points + "'>" +

@@ -45,6 +45,13 @@ window.HUNT = {
        "nocap"   — video first, then answers revealed, team self-scores 0–3
        "checkin" — tap WE'VE ARRIVED, then upload a photo, points on submit
      restroom: true shows a "Restroom" tag on the mission card.
+     enabled: set to false to hide a mission from teams (or use the
+       On/Off toggle in Admin → Missions). Leave it out = mission is on.
+       "report"  — team types an answer (e.g. minutes taken), points on submit
+       "reward"  — upload a photo, then a reward screen appears with a
+                   Redeem button and a "how many did you receive?" count
+       "royal"   — Prince Charming flow: WE'VE ARRIVED, story reveal,
+                   outfit photo, then the team picks its royal verdict
   */
   missions: [
 
@@ -52,10 +59,10 @@ window.HUNT = {
       id: "m1", type: "Text", control: "info",
       title: "Before You Begin", points: 5,
       body: [
-        "Assign your team roles and check in with your host in person before starting the hunt. Your host will tell you where to begin.",
+        "Assign your team roles before starting the hunt. Then text your team name to your host at (717) 925-0891 — that's your check-in, and that number is your help line for the whole hunt if you get stuck.",
         "One of those roles matters most: your team's BOOKWORM. Pick your most detail-oriented reader — their one job is to read every mission out loud, word for word, before your team starts it. No skimming, no paraphrasing. Everything your team needs is in the mission text."
       ],
-      submitText: "Team roles assigned and checked in with the host. Ready to begin!"
+      submitText: "Team roles assigned and team name texted to our host. Ready to begin!"
     },
 
     {
@@ -159,16 +166,24 @@ window.HUNT = {
 
     {
       id: "m9", type: "Photo", control: "photo", restroom: true,
-      title: "The Next Big Flavor", points: 30,
+      title: "Kellogg Creation", points: 30,
+      /* Updated by Kendra Dec 2, 2026 — replaces the earlier
+         "The Next Big Flavor" version of this same Seasons stop.
+         Free olive oil is now earned with a social post (below),
+         not at check-in. */
       body: [
-        "Step 1 — Arrival: Visit Seasons Olive Oil on King Street. Head inside and the staff will give each of you some popcorn. Be mindful of any allergies.",
-        "Step 2 — The Brief: In addition to Pop-Tarts, Rice Krispies, and Froot Loops, Kellogg's is branching into the popcorn business — and your team has been chosen to create the company's next big hit flavor!",
-        "Step 3 — Your Ingredients: You will use 3 items — infused oil, seasoning, and salt.",
-        "Step 4 — Create Your Flavor: Use the infused oils, seasonings, and salts available at Seasons to create your team's new flavor. Choose one ingredient from each category and one team member to hold your ingredients — the rest of the team should cheer them on!",
-        "Step 5 — Name Your Flavor: Decide on a name for your new flavor.",
-        "Step 6 — Snap & Send: Take a photo of your team member holding your 3 ingredients along with your popcorn and send it to us.",
-        "Plus, if you're looking for a restroom — the staff at Seasons Olive Oil will be happy to help you. The restroom is in the back. While you're at it, check out the amazing flavors and products at Seasons and buy some olive oil, if you like.",
-        "FREE olive oil when you check in with the staff: The first 100 teams to visit will receive a free 60 ml bottle of olive oil to take home!"
+        "Visit Seasons Olive Oil on King Street.",
+        "In addition to Pop-Tarts, Rice Krispies, and Froot Loops, Kellogg is branching into the popcorn business. You've been chosen to help create the company's next big hit flavor!",
+        "1. Ask the staff for a bag of popcorn for each person in your group.",
+        "2. Use infused oil, seasoning, and salts to create an amazing product.",
+        "Share with each other to see who has the winning flavor.",
+        "Submit a group photo to complete.",
+        "Want FREE INFUSED OLIVE OIL per person?",
+        "1. Find your favorite infused flavor.",
+        "2. Take a photo and post it on social media tagging Seasons Lancaster on Facebook OR @seasonstaproomlancaster on Instagram.",
+        "3. Show staff your post and redeem your free 60ml olive oil!",
+        "Be mindful of any allergies.",
+        "The restroom is in the back."
       ]
     },
 
@@ -202,18 +217,135 @@ window.HUNT = {
     },
 
     {
-      id: "m13", type: "Photo", control: "checkin",
-      title: "Dressed to Decline", points: 50,
-      hostBonus: { points: 75, label: "Most declined outfit bonus (+75 to one team, host-announced at the end)" },
-      /* >>> DRAFT <<< opening reworded without the bank-loan framing.
-         Location, WE'VE ARRIVED check-in, 4-piece outfit rule, and
-         the +75 bonus are IDENTICAL to the original. */
+      id: "m13", type: "Photo", control: "royal",
+      title: "👑 Prince Charming Is Missing!", points: 50,
+      /* Restored to the original Prince Charming version at Kendra's
+         direction Dec 2, 2026 (replaces the "Dressed to Decline"
+         rewrite). Flow: WE'VE ARRIVED check-in → story reveal →
+         outfit photo → PRESENT TO THE ROYAL COURT → the team scores
+         itself against the court's verdicts (same self-score model
+         as No Cap); the host sees the photo in Admin → Review and
+         can override points in Admin → Points. */
       body: [
-        "A hopeful entrepreneur is getting ready for the biggest pitch meeting of their life — asking a room full of investors to back Lancaster's 73rd downtown coffee shop. The business plan? Debatable. The outfit? An instant decline. Head to People & Things, 17 N. Prince Street (2nd floor) and tap WE'VE ARRIVED.",
-        "1. Choose your pitcher: the teammate who has had the most coffee today.",
-        "2. Build the most absurd pitch-meeting outfit you can. Your pitcher must be wearing at least 4 pieces of clothing or accessories to qualify. No purchases necessary — just be creative with what you have, borrow from each other, and use items from the shop displays!",
-        "3. Submit a photo of your pitcher, dressed and ready for their big meeting.",
-        "Bonus: the single most declined outfit of the day wins an extra 75 points, announced by the host at the end."
+        "PRINCE CHARMING IS MISSING! 👑",
+        "Location: People & Things, 17 N. Prince Street, 2nd Floor, Lancaster",
+        "Duration: 7–10 minutes · Points: up to 50 · Submission: outfit photo",
+        "Style: Interactive fairy tale meets Project Runway",
+        "Head to People & Things and tap WE'VE ARRIVED when your team gets there. The royal challenge stays secret until you arrive!"
+      ],
+      royal: {
+        story: [
+          "PRINCE CHARMING IS MISSING! 👑",
+          "Once upon a time, in a magical kingdom called Lancaster, Prince Charming was imprisoned in an enchanted tower.",
+          "His only crime? A tragically outdated wardrobe.",
+          "Legend says a mysterious gentleman watches over the kingdom from the nearby Fulton Opera House.",
+          "That's Robert Fulton, by the way. He's not actually the prince. But he has been watching over Prince Street for quite some time!",
+          "To break the spell and rescue Prince Charming, your team must prove you've got what it takes to dress for royalty.",
+          "And where better to begin than Prince Street?",
+          "Welcome to your royal fashion challenge!"
+        ],
+        selection: [
+          "THE ROYAL SELECTION 👑",
+          "First, determine which person on your team has visited the most countries.",
+          "Congratulations! Today is THEIR lucky day!",
+          "They have officially been crowned your team's Royal Fashion Ambassador."
+        ],
+        challenge: [
+          "YOUR MISSION: DRESS TO IMPRESS!",
+          "Enter People & Things and work together to create an unforgettable royal outfit for your chosen teammate.",
+          "Your outfit must include:",
+          "• At least three clothing items or accessories",
+          "• One statement piece worthy of royalty",
+          "• A little personality!",
+          "Try on the outfit and capture a fabulous photo. If trying on clothes isn't possible, assemble the outfit and hold it up for the photo instead.",
+          "No purchases necessary. The goal is creative teamwork, not expensive clothing or designer labels.",
+          "Please be respectful of the store, merchandise, and other customers. Request permission before taking photos, and return everything neatly when finished."
+        ],
+        submitButton: "PRESENT TO THE ROYAL COURT!",
+        verdicts: [
+          { key: "queen", points: 50,
+            title: "👑 YASSS, QUEEN! — 50 POINTS",
+            text: "The kingdom has never seen such elegance! The spell is broken, Prince Charming is FREE!",
+            criteria: "Complete outfit, visible creativity, strong team effort." },
+          { key: "mid", points: 25,
+            title: "💅 EH... MID. — 25 POINTS",
+            text: "We see the vision. The royal stylist, however, has some notes.",
+            criteria: "An attempt was made, but the outfit lacks creativity or required elements." },
+          { key: "miss", points: 0,
+            title: "🚨 STRAIGHT MISS! — 0 POINTS",
+            text: "Oh no. The fashion police have entered the kingdom!",
+            criteria: "Missing required outfit elements, invalid submission, or no actual outfit photo." }
+        ]
+      }
+    },
+
+    {
+      id: "m14", type: "Photo", control: "photo",
+      title: "Beignet and a One Horse Open Sleigh", points: 50,
+      body: [
+        "⏰ YOU MUST ARRIVE BEFORE 2PM",
+        "Visit Lancaster Beignet on Prince Street (you must arrive before 2pm).",
+        "Upon arrival, go to the front counter. Regale the staff with a Christmas Carol to earn an order of Beignet Bites for your group:",
+        "1 order for 3–4 people in a group",
+        "2 orders for 5–7 people in a group",
+        "3 orders for 8–12 people in a group",
+        "Enjoy them inside or in their secret back courtyard.",
+        "Complete with a group photo."
+      ]
+    },
+
+    {
+      id: "m15", type: "Photo", control: "photo",
+      title: "Extra, Extra! Read All About It", points: 50,
+      body: [
+        "Lancaster's most well-read man sits at the corner of Steinman Park. This statue is partially made from equipment used to print papers for over 100 years. For that reason, you can read the words written on these newspaper replicas.",
+        "Take a creative photo with this iconic Lancaster City statue.",
+        "TIP: The more creative, the more bonus points!"
+      ]
+    },
+
+    {
+      id: "m16", type: "Text", control: "report",
+      title: "Say My Name", points: 50,
+      body: [
+        "Destiny's Child had one simple request. Now it's your turn!",
+        "Gather your team, stand shoulder to shoulder, and link hands or pinkies. Your mission is to convince a friendly stranger to correctly guess at least three teammates' real first names!",
+        "THE RULES:",
+        "1. Politely invite a stranger to play.",
+        "2. Stay linked together throughout the challenge.",
+        "3. Give the stranger creative clues about each person's first name. Think pop culture, famous people, songs, movies, or historical figures.",
+        "4. You CANNOT say the name, spell it, show it on your phone, or use words that rhyme with it.",
+        "5. The stranger must actually SAY each name out loud.",
+        "For example — trying to get someone to guess Stacy? 🎵 \"His mom has got it going on!\" Trying to get someone to guess Billie? 🎵 \"The singer who made 'Bad Guy' famous!\"",
+        "To complete the mission: record how many minutes it took to get someone to guess correctly!"
+      ],
+      reportLabel: "How many minutes did it take your team?",
+      reportButton: "We did it — claim 50 pts"
+    },
+
+    {
+      id: "m17", type: "Photo", control: "reward",
+      title: "I Spy Architecture", points: 50,
+      body: [
+        "Complete this mission to earn a delicious reward for your team!",
+        "Historically there were once 5 farmers markets in Lancaster City. Only 2 of them still stand today. Visit the Southern Market and find the city's historic farm animals.",
+        "🎯 Your task: Find both terra cotta heads.",
+        "💡 Pro Tip: Look above eye-level — these livestock legends aren't grazing at ground level.",
+        "Take a photo to complete. Then show the Mekatos reward image on the next screen at Mekatos inside Southern Market."
+      ],
+      reward: {
+        image: "img/mekatos-badge.webp",
+        text: "Congrats — you earned empanadas from Mekatos inside Southern Market! Show this screen at Mekatos to redeem.",
+        countQuestion: "How many empanadas did your team receive?"
+      }
+    },
+
+    {
+      id: "m18", type: "Photo", control: "photo",
+      title: "Central Market is the GOAT", points: 30,
+      body: [
+        "Since 1730, farmers have been bringing their livestock and produce here to sell. Follow the smell of falafel to find Omar's goats. Snap a group selfie with them.",
+        "Look out for goat 💩!"
       ]
     }
 
@@ -227,15 +359,15 @@ window.HUNT = {
     { q: "Whose portrait appears on the U.S. $100 bill?",
       answers: ["benjamin franklin", "franklin", "ben franklin"] },
     { q: "What does ATM stand for?",
-      answers: ["automated teller machine"] },
+      answers: ["automated teller machine", "automatic teller machine"] },
     { q: "You buy a $3 slice of pizza and pay with a $20 bill. How much change do you get back?",
       answers: ["17", "$17", "17 dollars", "seventeen", "seventeen dollars"] },
     { q: "What building is pictured on the back of the U.S. $20 bill?",
       answers: ["the white house", "white house"] },
     { q: "A 'sawbuck' is old-time slang for which bill?",
-      answers: ["10", "$10", "10 dollar bill", "ten", "ten dollar bill", "the $10 bill", "a ten"] },
+      answers: ["10", "$10", "10 dollar bill", "ten", "ten dollar bill", "the $10 bill", "a ten", "ten dollars", "10 dollars", "ten bucks", "10 bucks"] },
     { q: "How many quarters are there in $10?",
-      answers: ["40", "forty"] }
+      answers: ["40", "forty", "40 quarters", "forty quarters"] }
   ],
 
   /* ---- Juice Box BINGO squares (3x3, in order 1–9) ----
@@ -258,9 +390,9 @@ window.HUNT = {
       answers: ["1730"],
       hint: "As old as Central Market" },
     { label: "Jimmy Juice Map",
-      question: "Go to Juice Box and scan the QR code. Use the map. What are the states furthest North & South where you can get a Jimmy Juice?",
-      answers: ["maryland and new york", "new york and maryland"],
-      hint: "The map shows every state where Jimmy Juice is sold — look at the top and bottom edges." },
+      question: "Go to Juice Box and scan the QR code. Use the map. What is the furthest North state where you can get a Jimmy Juice?",
+      answers: ["new york", "ny"],
+      hint: "The map shows every state where Jimmy Juice is sold — look at the top edge." },
     { label: "Lancaster Skyline",
       question: "How many stories tall is the tallest building in Lancaster?",
       answers: ["19", "nineteen"],

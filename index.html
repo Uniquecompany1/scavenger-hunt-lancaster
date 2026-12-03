@@ -491,8 +491,6 @@
       version: 2,
       settings: {
         eventName: H.eventName,
-        eventDateLabel: H.eventDateLabel,
-        eventDateTimeLabel: H.eventDateTimeLabel,
         welcomeMessage: H.welcomeMessage,
         guestPassword: H.password,
         adminPassword: H.adminPassword,
@@ -674,6 +672,21 @@
     document.getElementById("adminBtn").classList.toggle("hidden", id === "screen-admin");
     window.scrollTo(0, 0);
   }
+  /* The ONLY date label in the app, derived live from the event's
+     start time as set in Admin → Start & End. Kendra's rule
+     (Dec 3, 2026): no static date labels anywhere — the date changes
+     daily, and every screen follows the admin portal's start time. */
+  function fmtLiveDate(iso){
+    return new Date(iso).toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
+  function liveDateLabel(){ return fmtLiveDate(DB.settings.startTimeISO); }
+  function liveDateTimeLabel(){
+    var s = DB.settings;
+    var mins = Math.round((new Date(s.endTimeISO) - new Date(s.startTimeISO)) / 60000);
+    return fmtLiveDate(s.startTimeISO) + " at " +
+      new Date(s.startTimeISO).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) +
+      " · " + mins + " min";
+  }
   function refreshHeaders(){
     var s = DB.settings;
     document.title = s.eventName;
@@ -681,7 +694,7 @@
     document.getElementById("mainEventName").textContent = s.eventName;
     document.getElementById("missionEventName").textContent = s.eventName;
     document.getElementById("closedEventName").textContent = s.eventName;
-    document.getElementById("mainEventDate").textContent = s.eventDateLabel || "";
+    document.getElementById("mainEventDate").textContent = liveDateLabel();
     document.getElementById("welcomeMsg").textContent = s.welcomeMessage || "";
     var t = myTeam();
     document.getElementById("teamLabel").textContent = t ? (t.icon || "🥨") + " " + t.name : "Team";
@@ -802,7 +815,7 @@
     return today < huntDay ? "before" : (today > huntDay ? "after" : "day");
   }
   function renderEarly(){
-    document.getElementById("earlyEventLabel").textContent = "Your hunt: " + DB.settings.eventDateTimeLabel;
+    document.getElementById("earlyEventLabel").textContent = "Your hunt: " + liveDateTimeLabel();
   }
   document.getElementById("earlyBackBtn").addEventListener("click", function(){
     show("screen-welcome");
@@ -1053,7 +1066,7 @@
         "<h3>" + esc(mine.name) + "</h3>" +
         (mine.photo ? "<img src='" + mine.photo + "' alt='Team photo'>" : "") +
         "<p><strong>" + stampedCount + " of " + DB.missions.length + " missions stamped</strong> · Final score <strong>" + mine.points + " pts</strong></p>" +
-        "<p class='muted'>" + esc(DB.settings.eventDateLabel || "") + " — screenshot this and share your adventure!</p></div>";
+        "<p class='muted'>" + esc(liveDateLabel()) + " — screenshot this and share your adventure!</p></div>";
     }
     html += "<div class='card center'><h2>Thank you for playing!</h2>" +
       "<p>Thanks for bringing the energy to every stop.</p></div>" +
@@ -2244,7 +2257,7 @@
     var s = DB.settings;
     var html = "<div class='admin-card'><h3>" + esc(s.eventName) + "</h3>" +
       "<p>" + statusPill(s.status) + "</p>" +
-      "<p>📅 " + esc(s.eventDateTimeLabel) + "</p>" +
+      "<p>📅 " + esc(liveDateTimeLabel()) + "</p>" +
       "<p>🔑 Password: <strong>" + esc(s.guestPassword) + "</strong></p>" +
       "<p class='muted'>" + esc(excerpt(s.welcomeMessage, 140)) + "</p>" +
       "<div class='rowflex'>" +
@@ -2291,16 +2304,13 @@
     var s = DB.settings;
     var html = "<div class='smallcaps'>Edit event</div>" +
       "<label>Event name</label><input type='text' id='eeName' value='" + esc(s.eventName) + "'>" +
-      "<label>Date label</label><input type='text' id='eeDate' value='" + esc(s.eventDateLabel) + "'>" +
-      "<label>Date &amp; time label</label><input type='text' id='eeDateTime' value='" + esc(s.eventDateTimeLabel) + "'>" +
+      "<p class='muted'>The date shown to guests comes from the start time in Start &amp; End — there is no separate date label to edit.</p>" +
       "<label>Welcome message</label><textarea id='eeWelcome'>" + esc(s.welcomeMessage) + "</textarea>" +
       "<button id='eeSave'>Save event</button><button class='ghost' id='eeCancel'>Cancel</button>";
     var box = openModal(html, true);
     box.querySelector("#eeCancel").addEventListener("click", closeModal);
     box.querySelector("#eeSave").addEventListener("click", function(){
       s.eventName = box.querySelector("#eeName").value.trim() || s.eventName;
-      s.eventDateLabel = box.querySelector("#eeDate").value.trim();
-      s.eventDateTimeLabel = box.querySelector("#eeDateTime").value.trim();
       s.welcomeMessage = box.querySelector("#eeWelcome").value.trim();
       saveDB(); closeModal(); refreshHeaders(); renderAdminTab("events");
     });
@@ -2341,10 +2351,7 @@
       var st = body.querySelector("#seStart").value, en = body.querySelector("#seEnd").value;
       if (st) s.startTimeISO = new Date(st).toISOString();
       if (en) s.endTimeISO = new Date(en).toISOString();
-      s.eventDateTimeLabel = new Date(s.startTimeISO).toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" }) +
-        " at " + new Date(s.startTimeISO).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) +
-        " · " + Math.round((new Date(s.endTimeISO) - new Date(s.startTimeISO)) / 60000) + " min";
-      saveDB(); renderAdminTab("startend");
+      saveDB(); refreshHeaders(); renderAdminTab("startend");
     });
     body.querySelector("#seReset").addEventListener("click", function(){
       var end = new Date(H.startTimeISO).getTime() + (H.durationMinutes || 100) * 60000;

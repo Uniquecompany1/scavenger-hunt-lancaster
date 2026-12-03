@@ -147,7 +147,7 @@ window.HUNT = {
         "1. Submit the video first.",
         "2. Only after the video is submitted, the app reveals the correct answers.",
         "3. Your team then selects how many questions your volunteer answered correctly (0, 1, 2, or 3) and the app awards 10 points per correct answer, up to 30 points.",
-        "4. The video stays saved with your submission so your host can spot-check if needed. There is no review queue for this mission — your team scores itself."
+        "4. The video stays saved with your submission. There is no review queue for this mission — your team scores itself."
       ],
       nocap: {
         questions: [

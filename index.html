@@ -572,8 +572,10 @@
 
   /* ---------- points ----------
      Points are awarded the moment a team submits (Kendra's standing
-     self-report rule). The host keeps oversight in Admin: review the
-     media, and add/subtract points on the Points tab at any time. */
+     self-report rule). Public hunts just happen: there is NO approval
+     queue and nothing is ever "pending" — points are final on submit.
+     (The host can still add/subtract points on the Points tab if a
+     score ever needs correcting.) */
   function awardPoints(team, pts, reason){
     team.points += pts;
     team.adjustments.push({ pts: pts, reason: reason || "", ts: nowISO(), auto: true });
@@ -582,7 +584,7 @@
     }
   }
   function addSubmission(sub){
-    sub.id = uid("sub"); sub.ts = nowISO(); sub.status = "pending";
+    sub.id = uid("sub"); sub.ts = nowISO();
     DB.submissions.push(sub);
     return sub;
   }
@@ -1588,7 +1590,7 @@
       });
       return;
     }
-    html += "<p class='muted'>Video submitted and self-scored. Your host can spot-check the video any time.</p>" +
+    html += "<p class='muted'>Video submitted and self-scored. Nicely done!</p>" +
       submissionsFor(t.id, m.id).map(function(s){
         return (s.media || []).map(function(u){ return mediaTag(u, "video"); }).join("");
       }).join("");
@@ -1677,7 +1679,7 @@
     }
     if (!st.judged){
       html += "<p><strong>👑 The Royal Court has received your outfit. Judgment time!</strong></p>" +
-        "<p class='muted'>Read each verdict's criteria honestly and pick the one your outfit truly earned. Your host sees your photo and can adjust points if the Court was too kind — or too cruel.</p>" +
+        "<p class='muted'>Read each verdict's criteria honestly and pick the one your outfit truly earned.</p>" +
         (rw.verdicts || []).map(function(v){
           return "<div class='notice-card'><p><strong>" + esc(v.title) + "</strong></p>" +
             "<p>" + esc(v.text) + "</p>" +
@@ -1865,56 +1867,38 @@
     });
   }
 
-  /* ---------- Admin: Review (media + ZIP + reset) ---------- */
-  var reviewFilter = "pending";
+  /* ---------- Admin: Review (media archive + ZIP + reset) ----------
+     Public hunts just happen — there is no approval queue, no pending
+     state, and nothing to approve or reject. This tab is only an
+     archive of what teams submitted, plus the media ZIP download. */
   function renderAdminReview(body){
     var html = "<div class='admin-card'><h3>📥 Download Media</h3>" +
-      "<p class='muted'>Points land the moment a team submits (self-report) — this tab is your oversight: check the media, mark submissions reviewed, and fix points on the Points tab if needed.</p>" +
+      "<p class='muted'>Points land the moment a team submits — nothing waits for approval on a public hunt. This tab is just the archive of team photos and videos.</p>" +
       "<button id='zipBtn'>Download All ZIP</button></div>" +
-      "<div class='admin-card'><h3>Submissions</h3><div class='filterrow'>" +
-      ["pending", "approved", "rejected", "all"].map(function(f){
-        return "<button data-f='" + f + "'" + (reviewFilter === f ? " class='active'" : "") + ">" +
-          f.charAt(0).toUpperCase() + f.slice(1) + "</button>";
-      }).join("") + "</div>";
-    var subs = DB.submissions.slice().sort(function(a, b){ return a.ts < b.ts ? 1 : -1; })
-      .filter(function(s){ return reviewFilter === "all" || s.status === reviewFilter; });
-    if (!subs.length) html += "<p class='muted'>Nothing here.</p>";
+      "<div class='admin-card'><h3>Submissions</h3>";
+    var subs = DB.submissions.slice().sort(function(a, b){ return a.ts < b.ts ? 1 : -1; });
+    if (!subs.length) html += "<p class='muted'>Nothing here yet.</p>";
     subs.forEach(function(s){
       var t = teamById(s.teamId);
       html += "<div class='feed-item'><strong>" + esc(t ? t.name : "?") + "</strong> — " + esc(missionName(s.missionId)) +
-        " · +" + s.points + " pts · " + timeLabel(s.ts) + " <span class='pill'>" + esc(s.status) + "</span>" +
+        " · +" + s.points + " pts · " + timeLabel(s.ts) +
         (s.text ? "<br><span class='muted'>" + esc(s.text) + "</span>" : "") +
         (s.media || []).map(function(u, mi){
           return "<br><a href='" + u + "' download='submission_" + s.id + "_" + mi + "'>media " + (mi + 1) + " " +
             (/^data:video/.test(u) ? "🎬" : "📷") + "</a> " + mediaTag(u, /^data:video/.test(u) ? "video" : "photo");
-        }).join("") +
-        "<br><button class='mini-btn' data-approve='" + s.id + "'>Approve</button>" +
-        "<button class='mini-btn danger-outline' data-reject='" + s.id + "'>Reject</button></div>";
+        }).join("") + "</div>";
     });
     html += "</div><div class='admin-card'><h3>Danger Zone</h3>" +
       "<button class='danger' id='resetAllBtn'>Reset All Submissions &amp; Points</button></div>";
     body.innerHTML = html;
-    body.querySelectorAll("[data-f]").forEach(function(b){
-      b.addEventListener("click", function(){ reviewFilter = b.getAttribute("data-f"); renderAdminTab("review"); });
-    });
-    body.querySelectorAll("[data-approve]").forEach(function(b){
-      b.addEventListener("click", function(){ setSubStatus(b.getAttribute("data-approve"), "approved"); });
-    });
-    body.querySelectorAll("[data-reject]").forEach(function(b){
-      b.addEventListener("click", function(){ setSubStatus(b.getAttribute("data-reject"), "rejected"); });
-    });
     body.querySelector("#zipBtn").addEventListener("click", downloadAllZip);
     body.querySelector("#resetAllBtn").addEventListener("click", function(){
       if (!confirm("Reset ALL submissions and points for every team? This cannot be undone.")) return;
       if (!confirm("Are you sure? Teams keep their names, but every point, submission, BINGO board, pizza pass and sabotage is cleared.")) return;
-      DB.submissions = []; DB.bingo = {}; DB.pizza = {}; DB.quiz = {}; DB.nocap = {}; DB.sabotages = [];
+      DB.submissions = []; DB.bingo = {}; DB.pizza = {}; DB.quiz = {}; DB.nocap = {}; DB.royal = {}; DB.sabotages = [];
       DB.teams.forEach(function(t){ t.points = 0; t.adjustments = []; t.checkins = {}; delete t.bookworm; });
       saveDB(); renderAdminTab("review");
     });
-  }
-  function setSubStatus(id, status){
-    var s = DB.submissions.filter(function(x){ return x.id === id; })[0];
-    if (s){ s.status = status; saveDB(); renderAdminTab("review"); }
   }
 
   /* ---------- Admin: Points ---------- */

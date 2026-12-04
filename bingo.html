@@ -119,7 +119,7 @@
   <header>
     <div class="kicker">Sardina Dental Group · Christmas Party</div>
     <h1>🎄 Sardina Holiday Bingo</h1>
-    <p class="sub">Mingle your way to BINGO! Tap a square when you've done it. Get 4 in a row — across, down, or diagonal — and show your host.</p>
+    <p class="sub">Mingle your way to BINGO! Tap a square when you've done it. Get 4 in a row — across, down, or diagonal — and show your host. <strong>The first 10 BINGOs tonight earn an extra raffle ticket!</strong></p>
   </header>
 
   <!-- ENTRY -->
@@ -149,13 +149,15 @@
         <button id="clearBtn" type="button">↺ Clear Marks</button>
       </div>
     </div>
-    <p class="fineprint">Playing as <strong id="playingAs"></strong> · Unique Lancaster Experiences</p>
+    <p class="fineprint">📸 squares open your camera — snap it live, no gallery uploads.<br>Playing as <strong id="playingAs"></strong> · Unique Lancaster Experiences</p>
   </section>
 
   <footer>
     <a href="https://experiencelancasterpa.com">EXPERIENCELANCASTERPA.COM</a>
   </footer>
 </div>
+
+<input type="file" id="camInput" accept="image/*" capture="user" class="hidden" aria-hidden="true">
 
 <!-- ENVELOPE -->
 <div id="envelopeOverlay" class="hidden">
@@ -171,7 +173,7 @@
   <div class="modal-box">
     <div class="big">🎉</div>
     <h2>BINGO!</h2>
-    <p><strong>Show your host this screen</strong> to claim your raffle entry.</p>
+    <p><strong>Show your host this screen right away!</strong> The first 10 people to get BINGO tonight earn an <strong>extra raffle ticket</strong>.</p>
     <p>Wanna see our holiday gift cards?</p>
     <a class="gift" href="https://lancastergiftcards.com" target="_blank" rel="noopener">🎁 See Holiday Gift Cards</a>
     <button class="keep" id="keepPlayingBtn" type="button">Keep Playing</button>
@@ -182,23 +184,30 @@
 (function(){
   "use strict";
   var SQUARES = [
-    "Find someone who traveled 100+ miles to be here",
+    "Travelling 100+ miles for the holidays",
     "Take a Santa hat selfie",
     "Find someone who can name a classic Christmas movie",
     "Find someone who finished their shopping in November",
-    "Find someone who hasn't started shopping yet 🌶️",
+    "Find someone who hasn't started shopping yet",
     "Take a selfie with someone you met tonight",
     "Find someone who can name all of Santa's reindeer",
-    "Sneak a second dessert 🌶️",
-    "Find someone who has re-gifted a present 🌶️",
+    "Go for 2nds on dinner",
+    "Find someone who has re-gifted a present",
     "Try a new food tonight",
     "Follow your host on Instagram (ask her how!)",
     "Sing along to a Christmas song",
-    "Peek at a wrapped present 🌶️",
+    "Peek at a wrapped present",
     "Take a photo of your food",
-    "Dance before the dancing starts 🌶️",
+    "Dance before the dancing starts",
     "Toast with someone you don't usually talk to"
   ];
+  // Squares that must be completed with a live camera photo
+  var PHOTO_SQUARES = {
+    "Take a Santa hat selfie": true,
+    "Take a selfie with someone you met tonight": true,
+    "Take a photo of your food": true
+  };
+  var PHOTOS_KEY = "sardinaBingoPhotos";
   var ENTRY_KEY = "sardinaBingoEntry";
   var SEED_KEY  = "sardinaBingoSeed";
   var MARKS_KEY = "sardinaBingoMarks";
@@ -251,32 +260,88 @@
     return null;
   }
 
+  function getPhotos(){
+    var p = loadJSON(PHOTOS_KEY);
+    if (!p || typeof p !== "object") p = {};
+    return p;
+  }
+
+  var pendingPhotoIdx = null;
+  var camInput = document.getElementById("camInput");
+  camInput.addEventListener("change", function(){
+    var file = camInput.files && camInput.files[0];
+    var idx = pendingPhotoIdx;
+    pendingPhotoIdx = null;
+    camInput.value = "";
+    if (!file || idx === null) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var maxDim = 900;
+        var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        var cw = Math.round(img.width * scale), ch = Math.round(img.height * scale);
+        var canvas = document.createElement("canvas");
+        canvas.width = cw; canvas.height = ch;
+        canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        var photos = getPhotos();
+        photos[idx] = dataUrl;
+        saveJSON(PHOTOS_KEY, photos);
+        var m = getMarks();
+        var hadWin = !!winningLine(m);
+        m[idx] = 1;
+        saveJSON(MARKS_KEY, m);
+        renderCard();
+        if (!hadWin && winningLine(m)) setTimeout(showWin, 250);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
   function renderCard(){
     var order = getOrder();
     var marks = getMarks();
+    var photos = getPhotos();
     var win = winningLine(marks);
     grid.innerHTML = "";
     order.forEach(function(text, idx){
       var d = document.createElement("div");
       d.className = "sq" + (marks[idx] ? " marked" : "") + (win && win.indexOf(idx) > -1 ? " win" : "");
-      d.textContent = text;
+      var isPhoto = !!PHOTO_SQUARES[text];
+      d.textContent = (isPhoto ? "📸 " : "") + text;
+      if (photos[idx]){
+        d.style.backgroundImage = "linear-gradient(rgba(20,81,43,.45), rgba(20,81,43,.45)), url(" + photos[idx] + ")";
+        d.style.backgroundSize = "cover";
+        d.style.backgroundPosition = "center";
+        d.style.color = "#fff";
+      }
       d.setAttribute("role", "button");
       d.setAttribute("aria-pressed", marks[idx] ? "true" : "false");
       d.addEventListener("click", function(){
         var m = getMarks();
-        m[idx] = m[idx] ? 0 : 1;
-        saveJSON(MARKS_KEY, m);
-        var w = winningLine(m);
-        renderCard();
-        if (w && !loadJSON(WON_KEY)){
-          saveJSON(WON_KEY, 1);
-          setTimeout(showWin, 250);
+        if (isPhoto && !m[idx]){
+          // Photo squares open the camera — a live snap, not the gallery
+          pendingPhotoIdx = idx;
+          camInput.click();
+          return;
         }
+        var hadWin = !!winningLine(m);
+        m[idx] = m[idx] ? 0 : 1;
+        if (!m[idx]){
+          var ph = getPhotos();
+          if (ph[idx]){ delete ph[idx]; saveJSON(PHOTOS_KEY, ph); }
+        }
+        saveJSON(MARKS_KEY, m);
+        renderCard();
+        // Anyone who gets BINGO sees the gift card pop-up — every time they complete a line
+        if (!hadWin && winningLine(m)) setTimeout(showWin, 250);
       });
       grid.appendChild(d);
     });
     var count = marks.filter(function(x){ return x; }).length;
-    progress.textContent = win ? "🎉 That's BINGO! Show your host!" :
+    progress.textContent = win ? "🎉 That's BINGO! Show your host right away!" :
       (count === 0 ? "Tap a square as you complete each one" :
        count + " of 16 squares — " + (win ? "" : "keep mingling!"));
   }
@@ -297,11 +362,13 @@
   document.getElementById("reshuffleBtn").addEventListener("click", function(){
     saveJSON(SEED_KEY, Math.floor(Math.random() * 1000000000));
     saveJSON(MARKS_KEY, [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
+    saveJSON(PHOTOS_KEY, {});
     saveJSON(WON_KEY, 0);
     renderCard();
   });
   document.getElementById("clearBtn").addEventListener("click", function(){
     saveJSON(MARKS_KEY, [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
+    saveJSON(PHOTOS_KEY, {});
     saveJSON(WON_KEY, 0);
     renderCard();
   });

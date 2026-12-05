@@ -212,8 +212,10 @@ window.HUNT = {
       id: "m12", type: "Video", control: "video",
       title: "By Royal Decree", points: 50,
       body: [
-        "Hear ye, hear ye! Find the hidden kingdom on Market Street and perform your royal scene as a team.",
-        "Bonus points for a dramatic medieval accent."
+        "Hear ye, hear ye! There's a secret underground market in Lancaster City.",
+        "STEP 1: Find the hidden kingdom on MARKET STREET. Read the remaining instructions upon arrival.",
+        "STEP 2: As you arrive, have everyone sign the King's honored guest list.",
+        "STEP 3: The shortest and tallest person must take the stage! Put on the wardrobe provided. (Skip if you can't find them.)",         "STEP 4: As a group, decide on one of the performances below — or choose your own:",         "• Preparing a peanut butter & jelly sandwich with no hands",         "• Folding laundry that's soaking wet",         "• Sweeping a floor made of lava",         "• Walking 2 dogs — one tiny and one humungous",         "• Cleaning the royal chamber pot",         "STEP 5: Film your performance and submit the video.",         "📸 Bonus points if the lead actor uses a dramatic medieval accent!",         "Cell service is very poor underground. Take the video on your phone and upload it once you leave the troll market."
       ]
     },
 

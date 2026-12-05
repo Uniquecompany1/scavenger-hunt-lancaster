@@ -97,7 +97,9 @@ window.HUNT = {
       id: "m4", type: "Text", control: "quiz",
       title: "Show Me the Dough", points: 60,
       body: [
-        "Time to make some dough. Get a question right and a $100 bill goes in — answer all six to fill the ATM with $600 of dough. Play from wherever you are; there is nowhere to go for this one."
+        "Time to earn a sweet prize! Answer all six fun questions correctly and every person on your team earns 1 FREE Stroop Waffle at The Lancaster Sweet Shoppe.",
+        "Play from wherever you are; there is nowhere to go for this one.",
+        "To claim your prize, show your completed mission screen at The Lancaster Sweet Shoppe."
       ]
       /* questions live in doughQuestions below (10 pts each) */
     },
@@ -359,18 +361,18 @@ window.HUNT = {
      were in Base44 app code and could not be recovered).
      Money-themed, general-public friendly. 10 points each. */
   doughQuestions: [
-    { q: "Whose portrait appears on the U.S. $100 bill?",
-      answers: ["benjamin franklin", "franklin", "ben franklin"] },
-    { q: "What does ATM stand for?",
-      answers: ["automated teller machine", "automatic teller machine"] },
-    { q: "You buy a $3 slice of pizza and pay with a $20 bill. How much change do you get back?",
-      answers: ["17", "$17", "17 dollars", "seventeen", "seventeen dollars"] },
-    { q: "What building is pictured on the back of the U.S. $20 bill?",
-      answers: ["the white house", "white house"] },
-    { q: "A 'sawbuck' is old-time slang for which bill?",
-      answers: ["10", "$10", "10 dollar bill", "ten", "ten dollar bill", "the $10 bill", "a ten", "ten dollars", "10 dollars", "ten bucks", "10 bucks"] },
-    { q: "How many quarters are there in $10?",
-      answers: ["40", "forty", "40 quarters", "forty quarters"] }
+    { q: "In 'A Christmas Carol,' what is Scrooge's first name?",
+      answers: ["ebenezer"] },
+    { q: "What plant do people traditionally kiss under at Christmas?",
+      answers: ["mistletoe", "the mistletoe"] },
+    { q: "In 'The Twelve Days of Christmas,' what gift arrives on the first day?",
+      answers: ["a partridge in a pear tree", "partridge in a pear tree", "partridge"] },
+    { q: "What color is Rudolph's nose?",
+      answers: ["red"] },
+    { q: "Which country is credited with starting the tradition of the decorated Christmas tree?",
+      answers: ["germany"] },
+    { q: "Counting Rudolph, how many reindeer pull Santa's sleigh?",
+      answers: ["9", "nine"] }
   ],
 
   /* ---- Juice Box BINGO squares (3x3, in order 1–9) ----

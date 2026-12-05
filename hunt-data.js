@@ -352,6 +352,58 @@ window.HUNT = {
         "Since 1730, farmers have been bringing their livestock and produce here to sell. Follow the smell of falafel to find Omar's goats. Snap a group selfie with them.",
         "Look out for goat 💩!"
       ]
+    },
+
+    {
+      id: "m19", type: "Video", control: "video",
+      title: "A,E,I,O,U", points: 50,
+      body: [
+        "Visit the local Swedish Candy Shop — Sweetish.",
+        "STEP 1: Find and enjoy ONE piece of WRAPPED candy from the candy bar or the candy wall.",
+        "STEP 2: Google the candy's name to find out its Swedish name.",
+        "STEP 3: Record one person on your team saying the English name, then the Swedish name — to the best of your ability!",
+        "Submit the video to complete this mission."
+      ]
+    },
+
+    {
+      id: "m20", type: "Photo", control: "photo",
+      title: "Keep Lancaster Weird", points: 50,
+      body: [
+        "Go inside Madcap. Find the saints of Queen Street.",
+        "Submit a photo of the closest resemblance to someone on your team."
+      ]
+    },
+
+    {
+      id: "m21", type: "Text", control: "report",
+      title: "Lancaster is such a Dill-light!", points: 50,
+      body: [
+        "I'm a popular side, a snack in a crunch,",
+        "Some say I'm an acquired taste, but many a lunch.",
+        "You'll find me in a deli, in a sandwich, or more,",
+        "What am I that some people adore?",
+        "Find the local shop on the 300 block of Queen to redeem a treat.",
+        "Type your favorite flavor to complete the mission."
+      ],
+      reportLabel: "Your favorite flavor",
+      reportButton: "We did it — claim 50 pts"
+    },
+
+    {
+      id: "m22", type: "Photo", control: "reward",
+      title: "Going Back Decades — All You Can Play", points: 50,
+      body: [
+        "Congrats on making it to the end of your hunt!",
+        "Head to Decades and snap a team photo to unlock your token.",
+        "Show the token on the next screen at Decades to redeem it.",
+        "Have a great time — and please leave a 5 STAR review!"
+      ],
+      reward: {
+        image: "img/decades-token.jpg",
+        text: "Show this token at Decades: 1 coin for every 4 people in your group (one per customer).",
+        countQuestion: "How many token coins did your group receive?"
+      }
     }
 
   ],

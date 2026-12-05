@@ -67,15 +67,6 @@ window.HUNT = {
     },
 
     {
-      id: "m18", type: "Photo", control: "photo",
-      title: "Central Market is the GOAT", points: 30,
-      body: [
-        "Since 1730, farmers have been bringing their livestock and produce here to sell. Follow the smell of falafel to find Omar's goats. Snap a group selfie with them.",
-        "Look out for goat 💩!"
-      ]
-    },
-
-    {
       id: "m7", type: "Text", control: "bingo",
       title: "Juice Box BINGO", points: 10,
       body: [
@@ -85,51 +76,27 @@ window.HUNT = {
     },
 
     {
-      id: "m4", type: "Text", control: "quiz",
-      title: "Show Me the Dough", points: 60,
+      id: "m18", type: "Photo", control: "photo",
+      title: "Central Market is the GOAT", points: 30,
       body: [
-        "Time to earn a sweet prize! Answer all six fun questions correctly and every person on your team earns 1 FREE Stroop Waffle at The Lancaster Sweet Shoppe.",
-        "Play from wherever you are; there is nowhere to go for this one.",
-        "To claim your prize, show your completed mission screen at The Lancaster Sweet Shoppe."
-      ]
-      /* questions live in doughQuestions below (10 pts each) */
-    },
-
-    {
-      id: "m2", type: "Photo", control: "photo",
-      title: "A Regular Picasso", points: 50,
-      hostBonus: { points: 100, label: "Best drawing bonus (+100, host-awarded at the end)" },
-      body: [
-        "Lancaster City was home to a world-renowned artist! Visit his childhood home for a fun communication challenge.",
-        "1. Decide who is the LEAST artistic in your group.",
-        "2. Go to the back room on the first floor of the museum.",
-        "3. Give them paper and drawing supplies. But don't let them see the image.",
-        "4. Everyone else takes turns providing 1 specific detail to help them draw the bowl of fruit on the table.",
-        "5. Submit a photo of the artist with their handiwork.",
-        "Submit a group photo with your drawing. Best drawing wins 100 bonus points!"
+        "Since 1730, farmers have been bringing their livestock and produce here to sell. Follow the smell of falafel to find Omar's goats. Snap a group selfie with them.",
+        "Look out for goat 💩!"
       ]
     },
 
     {
-      id: "m3", type: "Video", control: "video",
-      title: "🥊 The Rocky Steps — Eye of the Tiger!", points: 50,
+      id: "m14", type: "Photo", control: "photo",
+      title: "Beignet and a One Horse Open Sleigh", points: 50,
       body: [
-        "Lancaster has its own Rocky steps! Head to the top of the iconic steps at the Fulton Theatre, blast 'Eye of the Tiger', and recreate a training montage with the whole team.",
-        "1. Head to the steps at the Fulton Theatre.",
-        "2. Play 'Eye of the Tiger' on a speaker.",
-        "3. Film your team running to the top and raising their arms in victory.",
-        "Bonus points if you make the film in slow motion and add dramatic yelling. Submit your video."
+        "⏰ YOU MUST ARRIVE BEFORE 2PM",
+        "Visit Lancaster Beignet on Prince Street (you must arrive before 2pm).",
+        "Upon arrival, go to the front counter. Regale the staff with a Christmas Carol to earn an order of Beignet Bites for your group:",
+        "1 order for 3–4 people in a group",
+        "2 orders for 5–7 people in a group",
+        "3 orders for 8–12 people in a group",
+        "Enjoy them inside or in their secret back courtyard.",
+        "Complete with a group photo."
       ]
-    },
-
-    {
-      id: "m5", type: "Text", control: "pizza",
-      enabled: false,
-      title: "🍕 Slice of the Action!", points: 50,
-      body: [
-        "Somewhere in downtown Lancaster, a delicious slice of pizza is waiting for you. But first, you've got to earn your slice of the action! We've got six slices of the pie scattered throughout the city. Find all six and your Golden Pizza Pass unlocks. Then head to Two Cousins on King Street, show your pass code, and redeem it at the counter. That's when the points land: 5 points for every slice you collected, plus a 20-point bonus the moment you redeem. Keep your eyes peeled as you explore downtown. You never know when your next slice might appear!"
-      ]
-      /* slices live in pizzaSlices below */
     },
 
     {
@@ -178,48 +145,39 @@ window.HUNT = {
     },
 
     {
-      id: "m9", type: "Photo", control: "photo", restroom: true,
-      enabled: false,
-      title: "Kellogg Creation", points: 30,
-      /* Updated by Kendra Dec 2, 2026 — replaces the earlier
-         "The Next Big Flavor" version of this same Seasons stop.
-         Free olive oil is now earned with a social post (below),
-         not at check-in. */
+      id: "m17", type: "Photo", control: "reward",
+      title: "I Spy Architecture", points: 50,
       body: [
-        "Visit Seasons Olive Oil on King Street.",
-        "In addition to Pop-Tarts, Rice Krispies, and Froot Loops, Kellogg is branching into the popcorn business. You've been chosen to help create the company's next big hit flavor!",
-        "1. Ask the staff for a bag of popcorn for each person in your group.",
-        "2. Use infused oil, seasoning, and salts to create an amazing product.",
-        "Share with each other to see who has the winning flavor.",
-        "Submit a group photo to complete.",
-        "Want FREE INFUSED OLIVE OIL per person?",
-        "1. Find your favorite infused flavor.",
-        "2. Take a photo and post it on social media tagging Seasons Lancaster on Facebook OR @seasonstaproomlancaster on Instagram.",
-        "3. Show staff your post and redeem your free 60ml olive oil!",
-        "Be mindful of any allergies.",
-        "The restroom is in the back."
-      ]
+        "Complete this mission to earn a delicious reward for your team!",
+        "Historically there were once 5 farmers markets in Lancaster City. Only 2 of them still stand today. Visit the Southern Market and find the city's historic farm animals.",
+        "🎯 Your task: Find both terra cotta heads.",
+        "💡 Pro Tip: Look above eye-level — these livestock legends aren't grazing at ground level.",
+        "Take a photo to complete. Then show the Mekatos reward image on the next screen at Mekatos inside Southern Market."
+      ],
+      reward: {
+        image: "img/mekatos-badge.webp",
+        text: "Congrats — you earned empanadas from Mekatos inside Southern Market! Show this screen at Mekatos to redeem.",
+        countQuestion: "How many empanadas did your team receive?"
+      }
     },
 
     {
-      id: "m11", type: "Photo", control: "photo2",
-      title: "📸 Iconic IRL", points: 100,
-      photoLabels: ["Photo 1 — the icon in real life", "Photo 2 — its artistic match at Lancaster Art Vault"],
+      id: "m16", type: "Text", control: "report",
+      title: "Say My Name", points: 50,
       body: [
-        "Lancaster's icons aren't just on the streets—they're in the artwork, too. Find one in real life, then track down its artistic match at Lancaster Art Vault.",
-        "Submit TWO photos: one of the icon in real life, and one of its artistic match at Lancaster Art Vault."
-      ]
-    },
-
-    {
-      id: "m12", type: "Video", control: "video",
-      title: "By Royal Decree", points: 50,
-      body: [
-        "Hear ye, hear ye! There's a secret underground market in Lancaster City.",
-        "STEP 1: Find the hidden kingdom on MARKET STREET. Read the remaining instructions upon arrival.",
-        "STEP 2: As you arrive, have everyone sign the King's honored guest list.",
-        "STEP 3: The shortest and tallest person must take the stage! Put on the wardrobe provided. (Skip if you can't find them.)",         "STEP 4: As a group, decide on one of the performances below — or choose your own:",         "• Preparing a peanut butter & jelly sandwich with no hands",         "• Folding laundry that's soaking wet",         "• Sweeping a floor made of lava",         "• Walking 2 dogs — one tiny and one humungous",         "• Cleaning the royal chamber pot",         "STEP 5: Film your performance and submit the video.",         "📸 Bonus points if the lead actor uses a dramatic medieval accent!",         "Cell service is very poor underground. Take the video on your phone and upload it once you leave the troll market."
-      ]
+        "Destiny's Child had one simple request. Now it's your turn!",
+        "Gather your team, stand shoulder to shoulder, and link hands or pinkies. Your mission is to convince a friendly stranger to correctly guess at least three teammates' real first names!",
+        "THE RULES:",
+        "1. Politely invite a stranger to play.",
+        "2. Stay linked together throughout the challenge.",
+        "3. Give the stranger creative clues about each person's first name. Think pop culture, famous people, songs, movies, or historical figures.",
+        "4. You CANNOT say the name, spell it, show it on your phone, or use words that rhyme with it.",
+        "5. The stranger must actually SAY each name out loud.",
+        "For example — trying to get someone to guess Stacy? 🎵 \"His mom has got it going on!\" Trying to get someone to guess Billie? 🎵 \"The singer who made 'Bad Guy' famous!\"",
+        "To complete the mission: record how many minutes it took to get someone to guess correctly!"
+      ],
+      reportLabel: "How many minutes did it take your team?",
+      reportButton: "We did it — claim 50 pts"
     },
 
     {
@@ -286,17 +244,13 @@ window.HUNT = {
     },
 
     {
-      id: "m14", type: "Photo", control: "photo",
-      title: "Beignet and a One Horse Open Sleigh", points: 50,
+      id: "m12", type: "Video", control: "video",
+      title: "By Royal Decree", points: 50,
       body: [
-        "⏰ YOU MUST ARRIVE BEFORE 2PM",
-        "Visit Lancaster Beignet on Prince Street (you must arrive before 2pm).",
-        "Upon arrival, go to the front counter. Regale the staff with a Christmas Carol to earn an order of Beignet Bites for your group:",
-        "1 order for 3–4 people in a group",
-        "2 orders for 5–7 people in a group",
-        "3 orders for 8–12 people in a group",
-        "Enjoy them inside or in their secret back courtyard.",
-        "Complete with a group photo."
+        "Hear ye, hear ye! There's a secret underground market in Lancaster City.",
+        "STEP 1: Find the hidden kingdom on MARKET STREET. Read the remaining instructions upon arrival.",
+        "STEP 2: As you arrive, have everyone sign the King's honored guest list.",
+        "STEP 3: The shortest and tallest person must take the stage! Put on the wardrobe provided. (Skip if you can't find them.)",         "STEP 4: As a group, decide on one of the performances below — or choose your own:",         "• Preparing a peanut butter & jelly sandwich with no hands",         "• Folding laundry that's soaking wet",         "• Sweeping a floor made of lava",         "• Walking 2 dogs — one tiny and one humungous",         "• Cleaning the royal chamber pot",         "STEP 5: Film your performance and submit the video.",         "📸 Bonus points if the lead actor uses a dramatic medieval accent!",         "Cell service is very poor underground. Take the video on your phone and upload it once you leave the troll market."
       ]
     },
 
@@ -311,39 +265,51 @@ window.HUNT = {
     },
 
     {
-      id: "m16", type: "Text", control: "report",
-      title: "Say My Name", points: 50,
+      id: "m2", type: "Photo", control: "photo",
+      title: "A Regular Picasso", points: 50,
+      hostBonus: { points: 100, label: "Best drawing bonus (+100, host-awarded at the end)" },
       body: [
-        "Destiny's Child had one simple request. Now it's your turn!",
-        "Gather your team, stand shoulder to shoulder, and link hands or pinkies. Your mission is to convince a friendly stranger to correctly guess at least three teammates' real first names!",
-        "THE RULES:",
-        "1. Politely invite a stranger to play.",
-        "2. Stay linked together throughout the challenge.",
-        "3. Give the stranger creative clues about each person's first name. Think pop culture, famous people, songs, movies, or historical figures.",
-        "4. You CANNOT say the name, spell it, show it on your phone, or use words that rhyme with it.",
-        "5. The stranger must actually SAY each name out loud.",
-        "For example — trying to get someone to guess Stacy? 🎵 \"His mom has got it going on!\" Trying to get someone to guess Billie? 🎵 \"The singer who made 'Bad Guy' famous!\"",
-        "To complete the mission: record how many minutes it took to get someone to guess correctly!"
-      ],
-      reportLabel: "How many minutes did it take your team?",
-      reportButton: "We did it — claim 50 pts"
+        "Lancaster City was home to a world-renowned artist! Visit his childhood home for a fun communication challenge.",
+        "1. Decide who is the LEAST artistic in your group.",
+        "2. Go to the back room on the first floor of the museum.",
+        "3. Give them paper and drawing supplies. But don't let them see the image.",
+        "4. Everyone else takes turns providing 1 specific detail to help them draw the bowl of fruit on the table.",
+        "5. Submit a photo of the artist with their handiwork.",
+        "Submit a group photo with your drawing. Best drawing wins 100 bonus points!"
+      ]
     },
 
     {
-      id: "m17", type: "Photo", control: "reward",
-      title: "I Spy Architecture", points: 50,
+      id: "m3", type: "Video", control: "video",
+      title: "🥊 The Rocky Steps — Eye of the Tiger!", points: 50,
       body: [
-        "Complete this mission to earn a delicious reward for your team!",
-        "Historically there were once 5 farmers markets in Lancaster City. Only 2 of them still stand today. Visit the Southern Market and find the city's historic farm animals.",
-        "🎯 Your task: Find both terra cotta heads.",
-        "💡 Pro Tip: Look above eye-level — these livestock legends aren't grazing at ground level.",
-        "Take a photo to complete. Then show the Mekatos reward image on the next screen at Mekatos inside Southern Market."
-      ],
-      reward: {
-        image: "img/mekatos-badge.webp",
-        text: "Congrats — you earned empanadas from Mekatos inside Southern Market! Show this screen at Mekatos to redeem.",
-        countQuestion: "How many empanadas did your team receive?"
-      }
+        "Lancaster has its own Rocky steps! Head to the top of the iconic steps at the Fulton Theatre, blast 'Eye of the Tiger', and recreate a training montage with the whole team.",
+        "1. Head to the steps at the Fulton Theatre.",
+        "2. Play 'Eye of the Tiger' on a speaker.",
+        "3. Film your team running to the top and raising their arms in victory.",
+        "Bonus points if you make the film in slow motion and add dramatic yelling. Submit your video."
+      ]
+    },
+
+    {
+      id: "m11", type: "Photo", control: "photo2",
+      title: "📸 Iconic IRL", points: 100,
+      photoLabels: ["Photo 1 — the icon in real life", "Photo 2 — its artistic match at Lancaster Art Vault"],
+      body: [
+        "Lancaster's icons aren't just on the streets—they're in the artwork, too. Find one in real life, then track down its artistic match at Lancaster Art Vault.",
+        "Submit TWO photos: one of the icon in real life, and one of its artistic match at Lancaster Art Vault."
+      ]
+    },
+
+    {
+      id: "m4", type: "Text", control: "quiz",
+      title: "Show Me the Dough", points: 60,
+      body: [
+        "Time to earn a sweet prize! Answer all six fun questions correctly and every person on your team earns 1 FREE Stroop Waffle at The Lancaster Sweet Shoppe.",
+        "Play from wherever you are; there is nowhere to go for this one.",
+        "To claim your prize, show your completed mission screen at The Lancaster Sweet Shoppe."
+      ]
+      /* questions live in doughQuestions below (10 pts each) */
     },
 
     {

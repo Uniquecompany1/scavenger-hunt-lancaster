@@ -1360,20 +1360,20 @@
     DB.quiz[t.id][m.id] = st;
     var html = missionHeadHTML(m, earned);
     if (st.finished || earned !== undefined){
-      html += "<p class='muted'>Quiz complete — you filled the ATM with $" + (st.earned * 10) +
-        " of dough and earned " + (earned !== undefined ? earned : st.earned) + " points.</p>";
+      html += "<p class='muted'>Quiz complete — you earned " + (earned !== undefined ? earned : st.earned) + " points.</p>" +
+        (st.earned >= 60 ? "<p>🎉 <strong>Prize earned!</strong> 1 free Stroop Waffle per person at The Lancaster Sweet Shoppe — show this completed mission at the shop to claim it.</p>" : "");
       card.innerHTML = html; return;
     }
     var q = qs[st.idx];
     var billsIn = Math.round(st.earned / 10);
     var billsHtml = "";
     for (var bi = 0; bi < qs.length; bi++)
-      billsHtml += "<div class='atm-bill" + (bi < billsIn ? " full" : "") + "'>$100</div>";
+      billsHtml += "<div class='atm-bill" + (bi < billsIn ? " full" : "") + "'>🧇</div>";
     html += "<p class='muted'>Question " + (st.idx + 1) + " of " + qs.length + "</p>" +
-      "<div class='atm'><div class='atm-screen'>ATM · $" + (st.earned * 10) + " of $600</div>" +
+      "<div class='atm'><div class='atm-screen'>TREAT METER · " + billsIn + " of " + qs.length + "</div>" +
       "<div class='atm-slot'></div><div class='atm-bills'>" + billsHtml + "</div></div>" +
       "<p><strong>" + esc(q.q) + "</strong></p>" +
-      "<label for='qInput'>Your answer ($100 of dough if you're right)</label>" +
+      "<label for='qInput'>Your answer (10 points if you're right)</label>" +
       "<input type='text' id='qInput' autocomplete='off'>" +
       "<div class='feedback' id='qFb'></div>" +
       "<button id='qBtn'>Submit answer</button>" +
@@ -1390,7 +1390,7 @@
         st.finished = true;
         awardPoints(t, st.earned, "Mission: " + m.title);
         addSubmission({ teamId: t.id, missionId: m.id, kind: "quiz", type: "Text", media: [],
-          text: "Show Me the Dough complete — $" + (st.earned * 10) + " of $600 (" + st.earned + " pts)",
+          text: "Show Me the Dough complete — " + st.earned + " pts" + (st.earned >= 60 ? " — Stroop Waffle prize earned" : ""),
           points: st.earned, meta: { completesMission: true } });
         saveDB();
         finishMission("Quiz complete! You earned " + st.earned + " points.");
@@ -1404,17 +1404,17 @@
         graded = true; lockButtons();
         /* record and save immediately — leaving mid-quiz keeps progress */
         st.earned += 10; st.idx++; saveDB();
-        fb.className = "feedback good"; fb.textContent = "Correct! A $100 bill goes in. +10 points.";
+        fb.className = "feedback good"; fb.textContent = "Correct! +10 points.";
         var atm = card.querySelector(".atm");
         if (atm){
           var fly = document.createElement("div");
-          fly.className = "bill-fly"; fly.textContent = "$100";
+          fly.className = "bill-fly"; fly.textContent = "🧇";
           atm.appendChild(fly);
           var bills = atm.querySelectorAll(".atm-bill");
           var next = atm.querySelector(".atm-bill:not(.full)");
           if (next) setTimeout(function(){ next.classList.add("full"); }, 800);
           var scr = atm.querySelector(".atm-screen");
-          if (scr) setTimeout(function(){ scr.textContent = "ATM · $" + (st.earned * 10) + " of $600"; }, 800);
+          if (scr) setTimeout(function(){ scr.textContent = "TREAT METER · " + Math.round(st.earned / 10) + " of " + qs.length; }, 800);
         }
         setTimeout(moveOn, 1000);
       } else {

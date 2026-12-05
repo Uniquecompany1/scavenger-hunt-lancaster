@@ -520,9 +520,25 @@
   function loadDB(){
     try{
       var raw = localStorage.getItem(DB_KEY);
-      if (raw){ var d = JSON.parse(raw); if (d && d.version === 2) return d; }
+      if (raw){
+      var d = JSON.parse(raw);
+      if (d && d.version === 2){
+        var fresh = seedDB();
+        d.missions = fresh.missions;
+        d.bingoSquares = fresh.bingoSquares;
+        d.pizzaSlices = fresh.pizzaSlices;
+        d.doughQuestions = fresh.doughQuestions;
+        d.settings.eventName = fresh.settings.eventName;
+        d.settings.welcomeMessage = fresh.settings.welcomeMessage;
+        d.settings.guestPassword = fresh.settings.guestPassword;
+        d.settings.adminPassword = fresh.settings.adminPassword;
+        d.settings.startTimeISO = fresh.settings.startTimeISO;
+        d.settings.endTimeISO = fresh.settings.endTimeISO;
+        return d;
+      }
+    }
     }catch(e){}
-    var fresh = seedDB(); saveDB(fresh); return fresh;
+    var fresh2 = seedDB(); saveDB(fresh2); return fresh2;
   }
   function saveDB(d){
     try{ localStorage.setItem(DB_KEY, JSON.stringify(d || DB)); }

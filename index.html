@@ -534,6 +534,7 @@
         d.settings.adminPassword = fresh.settings.adminPassword;
         d.settings.startTimeISO = fresh.settings.startTimeISO;
         d.settings.endTimeISO = fresh.settings.endTimeISO;
+        saveDB(d);
         return d;
       }
     }

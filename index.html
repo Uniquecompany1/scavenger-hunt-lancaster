@@ -1875,6 +1875,12 @@
       html += "<div class='feed-item'><strong>" + esc(t ? t.name : "?") + "</strong> — sabotaged, proofs " + n + "/3 " +
         "<button class='mini-btn danger-outline' data-cancelsab='" + s.id + "'>Cancel sabotage</button></div>";
     });
+    html += "</div><div class='admin-card'><h3>All Teams (" + DB.teams.length + ")</h3>";
+    if (!DB.teams.length) html += "<p class='muted'>No teams have joined yet.</p>";
+    DB.teams.slice().sort(function(a, b){ return a.createdAt < b.createdAt ? -1 : 1; }).forEach(function(t){
+      html += "<div class='feed-item'>👥 <strong>" + esc(t.name) + "</strong> — joined " + timeLabel(t.createdAt) +
+        " · " + missionsCompleted(t.id) + " missions done · <strong>" + t.points + " pts</strong></div>";
+    });
     html += "</div><div class='admin-card'><h3>Live Submissions</h3>" +
       "<p class='muted'>Live · refreshes every 5s · showing latest 50</p>";
     var feed = DB.submissions.slice().sort(function(a, b){ return a.ts < b.ts ? 1 : -1; }).slice(0, 50);

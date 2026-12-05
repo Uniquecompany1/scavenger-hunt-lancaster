@@ -67,6 +67,35 @@ window.HUNT = {
     },
 
     {
+      id: "m18", type: "Photo", control: "photo",
+      title: "Central Market is the GOAT", points: 30,
+      body: [
+        "Since 1730, farmers have been bringing their livestock and produce here to sell. Follow the smell of falafel to find Omar's goats. Snap a group selfie with them.",
+        "Look out for goat 💩!"
+      ]
+    },
+
+    {
+      id: "m7", type: "Text", control: "bingo",
+      title: "Juice Box BINGO", points: 10,
+      body: [
+        "Play BINGO with your team to earn a cocktail at Jimmy Juice. Complete any line to unlock your drink — redeem it right away, or keep playing for 10 bonus points on every extra correct square."
+      ]
+      /* squares live in bingoSquares below */
+    },
+
+    {
+      id: "m4", type: "Text", control: "quiz",
+      title: "Show Me the Dough", points: 60,
+      body: [
+        "Time to earn a sweet prize! Answer all six fun questions correctly and every person on your team earns 1 FREE Stroop Waffle at The Lancaster Sweet Shoppe.",
+        "Play from wherever you are; there is nowhere to go for this one.",
+        "To claim your prize, show your completed mission screen at The Lancaster Sweet Shoppe."
+      ]
+      /* questions live in doughQuestions below (10 pts each) */
+    },
+
+    {
       id: "m2", type: "Photo", control: "photo",
       title: "A Regular Picasso", points: 50,
       hostBonus: { points: 100, label: "Best drawing bonus (+100, host-awarded at the end)" },
@@ -94,18 +123,8 @@ window.HUNT = {
     },
 
     {
-      id: "m4", type: "Text", control: "quiz",
-      title: "Show Me the Dough", points: 60,
-      body: [
-        "Time to earn a sweet prize! Answer all six fun questions correctly and every person on your team earns 1 FREE Stroop Waffle at The Lancaster Sweet Shoppe.",
-        "Play from wherever you are; there is nowhere to go for this one.",
-        "To claim your prize, show your completed mission screen at The Lancaster Sweet Shoppe."
-      ]
-      /* questions live in doughQuestions below (10 pts each) */
-    },
-
-    {
       id: "m5", type: "Text", control: "pizza",
+      enabled: false,
       title: "🍕 Slice of the Action!", points: 50,
       body: [
         "Somewhere in downtown Lancaster, a delicious slice of pizza is waiting for you. But first, you've got to earn your slice of the action! We've got six slices of the pie scattered throughout the city. Find all six and your Golden Pizza Pass unlocks. Then head to Two Cousins on King Street, show your pass code, and redeem it at the counter. That's when the points land: 5 points for every slice you collected, plus a 20-point bonus the moment you redeem. Keep your eyes peeled as you explore downtown. You never know when your next slice might appear!"
@@ -119,15 +138,6 @@ window.HUNT = {
       body: [
         "Rock, Paper, Scissors — loser does the Macarena while singing a patriotic song. Record a video to earn your points!"
       ]
-    },
-
-    {
-      id: "m7", type: "Text", control: "bingo",
-      title: "Juice Box BINGO", points: 10,
-      body: [
-        "Play BINGO with your team to earn a cocktail at Jimmy Juice. Complete any line to unlock your drink — redeem it right away, or keep playing for 10 bonus points on every extra correct square."
-      ]
-      /* squares live in bingoSquares below */
     },
 
     {
@@ -169,6 +179,7 @@ window.HUNT = {
 
     {
       id: "m9", type: "Photo", control: "photo", restroom: true,
+      enabled: false,
       title: "Kellogg Creation", points: 30,
       /* Updated by Kendra Dec 2, 2026 — replaces the earlier
          "The Next Big Flavor" version of this same Seasons stop.
@@ -187,16 +198,6 @@ window.HUNT = {
         "3. Show staff your post and redeem your free 60ml olive oil!",
         "Be mindful of any allergies.",
         "The restroom is in the back."
-      ]
-    },
-
-    {
-      id: "m10", type: "Photo", control: "photo",
-      title: "The LinkedIn Look", points: 30,
-      hostBonus: { points: 70, label: "Best Effort bonus (+70 to one team, host-announced at the end)" },
-      body: [
-        "Mayhem Cafe is your supplies pickup. Everyone draws their LinkedIn self-portrait — name and dream job title underneath — then one team photo with the portraits held up next to your faces. 30 points the moment you submit.",
-        "🏆 70-point Best Effort bonus goes to one team, announced by the host at the end."
       ]
     },
 
@@ -343,15 +344,6 @@ window.HUNT = {
         text: "Congrats — you earned empanadas from Mekatos inside Southern Market! Show this screen at Mekatos to redeem.",
         countQuestion: "How many empanadas did your team receive?"
       }
-    },
-
-    {
-      id: "m18", type: "Photo", control: "photo",
-      title: "Central Market is the GOAT", points: 30,
-      body: [
-        "Since 1730, farmers have been bringing their livestock and produce here to sell. Follow the smell of falafel to find Omar's goats. Snap a group selfie with them.",
-        "Look out for goat 💩!"
-      ]
     },
 
     {

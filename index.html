@@ -2490,14 +2490,10 @@
      LIVE REFRESH + INIT
      ================================================================ */
   setInterval(function(){
-    /* pick up changes made in another tab on this device */
-    try{
-      var raw = localStorage.getItem(DB_KEY);
-      if (raw){
-        var fresh = JSON.parse(raw);
-        if (fresh && fresh.version === 2 && JSON.stringify(fresh) !== JSON.stringify(DB)) DB = fresh;
-      }
-    }catch(e){}
+    /* In-memory DB is authoritative during a session. Never overwrite it
+       with the stored copy: if a save failed (e.g. storage full from a
+       large video), the stored copy is older, and replacing memory with
+       it wipes the guest's newest submissions within seconds. */
     checkResetEpoch();
     if (currentScreen === "screen-main"){
       refreshHeaders();

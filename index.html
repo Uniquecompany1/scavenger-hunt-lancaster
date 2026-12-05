@@ -444,8 +444,8 @@
   <div class="wrap">
     <div class="card center">
       <h2>Woah there, eager beaver!</h2>
-      <p>Password not working? Team sign-in opens on the day of your hunt.</p>
-      <p>Please wait until the <strong>DAY OF</strong> to create your team.</p>
+      <p>Password not working? Team sign-in opens at your hunt's start time.</p>
+      <p>Please wait until your hunt <strong>STARTS</strong> to create your team.</p>
       <p class="muted" id="earlyEventLabel"></p>
       <p>See you soon!</p>
       <button class="secondary" id="earlyBackBtn">&larr; Back</button>
@@ -811,9 +811,13 @@
       var p = new Date(d.toLocaleString("en-US", { timeZone: "America/New_York" }));
       return p.getFullYear() * 10000 + (p.getMonth() + 1) * 100 + p.getDate();
     }
-    var today = etDayNum(new Date());
-    var huntDay = etDayNum(new Date(DB.settings.startTimeISO));
-    return today < huntDay ? "before" : (today > huntDay ? "after" : "day");
+    var now = new Date();
+  var start = new Date(DB.settings.startTimeISO);
+  var today = etDayNum(now);
+    var huntDay = etDayNum(start);
+    if (today < huntDay) return "before";
+  if (today > huntDay) return "after";
+  return now.getTime() < start.getTime() ? "before" : "day";
   }
   function renderEarly(){
     document.getElementById("earlyEventLabel").textContent = "Your hunt: " + liveDateTimeLabel();

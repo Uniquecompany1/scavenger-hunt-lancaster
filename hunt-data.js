@@ -136,9 +136,9 @@ window.HUNT = {
          flow below are IDENTICAL to the original. */
       body: [
         "Time to test the generation gap! Today, your points depend on a Gen Z. Find a Gen Z out in the real world. Can't find one? Try a coffee shop. Ask permission to record them, then ask all three questions on one video:",
-        "1. What does APR stand for?",
-        "2. Why do you sign the back of a check?",
-        "3. What are the two most common lengths of a house loan?",
+        "1. In the movie Home Alone, Kevin's family flies to which city for Christmas, leaving him behind?",
+        "2. In the classic Rudolph the Red-Nosed Reindeer TV special, what job does Hermey the elf actually want instead of making toys?",
+        "3. What is Santa's last name?",
         "RULES:",
         "- One volunteer answers all three questions.",
         "- Record their answers exactly as they give them — no helping, no hints, no coaching.",
@@ -152,14 +152,14 @@ window.HUNT = {
       ],
       nocap: {
         questions: [
-          "What does APR stand for?",
-          "Why do you sign the back of a check?",
-          "What are the two most common lengths of a house loan?"
+          "In the movie Home Alone, Kevin's family flies to which city for Christmas, leaving him behind?",
+          "In the classic Rudolph the Red-Nosed Reindeer TV special, what job does Hermey the elf actually want instead of making toys?",
+          "What is Santa's last name?"
         ],
         answers: [
-          "APR = Annual Percentage Rate",
-          "Signing the back of a check = endorsing it, so the bank can deposit or cash it",
-          "House loan lengths = 15-year and 30-year"
+          "Paris",
+          "A dentist",
+          "Claus"
         ],
         pointsPerCorrect: 10
       }

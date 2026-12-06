@@ -19,9 +19,9 @@ window.HUNT = {
   /* No date labels here on purpose (Kendra, Dec 3, 2026): the only
      date shown anywhere is derived live from the event start time,
      which is set per hunt day in Admin → Start & End. */
-  startTimeISO: "2026-12-06T12:00:00",   // default hunt start (Eastern) — the live date is set in Admin
+  startTimeISO: "2026-11-29T12:00:00",   // default hunt start (Eastern) — the live date is set in Admin
   durationMinutes: 100,
-  password: "120626",              // guest access code teams type to enter (tip: event date, MMDDYY)
+  password: "112926",              // guest access code teams type to enter (tip: event date, MMDDYY)
   adminPassword: "Ule$2027!",      // host password for the Admin button — set by Kendra Nov 26, 2026
   welcomeMessage: "Welcome to your Lancaster City Scavenger Hunt! Get your team ready to explore, earn, and discover.",
   hostPhoneDisplay: "(717) 925-0891",
@@ -55,7 +55,6 @@ window.HUNT = {
                    outfit photo, then the team picks its royal verdict
   */
   missions: [
-
     {
       id: "m1", type: "Text", control: "info",
       title: "Before You Begin", points: 5,
@@ -64,7 +63,7 @@ window.HUNT = {
         "One of those roles matters most: your team's BOOKWORM. Pick your most detail-oriented reader — their one job is to read every mission out loud, word for word, before your team starts it. No skimming, no paraphrasing. Everything your team needs is in the mission text."
       ],
       submitText: "Team roles assigned and team name texted to our host. Ready to begin!"
-    },
+    },,,,
 
     {
       id: "m7", type: "Text", control: "bingo",
@@ -73,16 +72,16 @@ window.HUNT = {
         "Play BINGO with your team to earn a cocktail at Jimmy Juice. Complete any line to unlock your drink — redeem it right away, or keep playing for 10 bonus points on every extra correct square."
       ]
       /* squares live in bingoSquares below */
-    },
+    },,,,
 
     {
-      id: "m18", type: "Photo", control: "photo",
+      id: "m18", type: "Photo", control: "photo", enabled: false,
       title: "Central Market is the GOAT", points: 30,
       body: [
         "Since 1730, farmers have been bringing their livestock and produce here to sell. Follow the smell of falafel to find Omar's goats. Snap a group selfie with them.",
         "Look out for goat 💩!"
       ]
-    },
+    },,,,
 
     {
       id: "m14", type: "Photo", control: "photo",
@@ -97,7 +96,7 @@ window.HUNT = {
         "Enjoy them inside or in their secret back courtyard.",
         "Complete with a group photo."
       ]
-    },
+    },,,,
 
     {
       id: "m6", type: "Video", control: "video",
@@ -105,14 +104,15 @@ window.HUNT = {
       body: [
         "Rock, Paper, Scissors — loser does the Macarena while singing a patriotic song. Record a video to earn your points!"
       ]
-    },
+    },,,,
 
     {
       id: "m8", type: "Video", control: "nocap",
       title: "No Cap: Ask a Gen Z", points: 30,
-      /* >>> DRAFT <<< opening reworded without the banking framing.
-         The 3 questions, the correct answers, and the self-scoring
-         flow below are IDENTICAL to the original. */
+      /* Opening reworded without the banking framing. The 3 banking
+         questions were replaced with the 3 Christmas questions from
+         Kendra's Nov 29 rewrites on Dec 5, 2026; the self-scoring
+         flow is unchanged. */
       body: [
         "Time to test the generation gap! Today, your points depend on a Gen Z. Find a Gen Z out in the real world. Can't find one? Try a coffee shop. Ask permission to record them, then ask all three questions on one video:",
         "1. In the movie Home Alone, Kevin's family flies to which city for Christmas, leaving him behind?",
@@ -142,7 +142,22 @@ window.HUNT = {
         ],
         pointsPerCorrect: 10
       }
-    },
+    },,,,
+
+    {
+      id: "m9", type: "Photo", control: "photo", restroom: true,
+      title: "The Next Big Flavor", points: 30,
+      body: [
+        "Step 1 — Arrival: Visit Seasons Olive Oil on King Street. Head inside and the staff will give each of you some popcorn. Be mindful of any allergies.",
+        "Step 2 — The Brief: In addition to Pop-Tarts, Rice Krispies, and Froot Loops, Kellogg's is branching into the popcorn business — and your team has been chosen to create the company's next big hit flavor!",
+        "Step 3 — Your Ingredients: You will use 3 items — infused oil, seasoning, and salt.",
+        "Step 4 — Create Your Flavor: Use the infused oils, seasonings, and salts available at Seasons to create your team's new flavor. Choose one ingredient from each category and one team member to hold your ingredients — the rest of the team should cheer them on!",
+        "Step 5 — Name Your Flavor: Decide on a name for your new flavor.",
+        "Step 6 — Snap & Send: Take a photo of your team member holding your 3 ingredients along with your popcorn and send it to us.",
+        "Plus, if you're looking for a restroom — the staff at Seasons Olive Oil will be happy to help you. The restroom is in the back. While you're at it, check out the amazing flavors and products at Seasons and buy some olive oil, if you like.",
+        "FREE olive oil when you check in with the staff: The first 100 teams to visit will receive a free 60 ml bottle of olive oil to take home!"
+      ]
+    },,,,
 
     {
       id: "m17", type: "Photo", control: "reward",
@@ -159,7 +174,17 @@ window.HUNT = {
         text: "Congrats — you earned empanadas from Mekatos inside Southern Market! Show this screen at Mekatos to redeem.",
         countQuestion: "How many empanadas did your team receive?"
       }
-    },
+    },,,,
+
+    {
+      id: "m15", type: "Photo", control: "photo",
+      title: "Extra, Extra! Read All About It", points: 50,
+      body: [
+        "Lancaster's most well-read man sits at the corner of Steinman Park. This statue is partially made from equipment used to print papers for over 100 years. For that reason, you can read the words written on these newspaper replicas.",
+        "Take a creative photo with this iconic Lancaster City statue.",
+        "TIP: The more creative, the more bonus points!"
+      ]
+    },,,,
 
     {
       id: "m16", type: "Text", control: "report",
@@ -178,7 +203,7 @@ window.HUNT = {
       ],
       reportLabel: "How many minutes did it take your team?",
       reportButton: "We did it — claim 50 pts"
-    },
+    },,,,
 
     {
       id: "m13", type: "Photo", control: "royal",
@@ -241,7 +266,7 @@ window.HUNT = {
             criteria: "Missing required outfit elements, invalid submission, or no actual outfit photo." }
         ]
       }
-    },
+    },,,,
 
     {
       id: "m12", type: "Video", control: "video",
@@ -250,22 +275,21 @@ window.HUNT = {
         "Hear ye, hear ye! There's a secret underground market in Lancaster City.",
         "STEP 1: Find the hidden kingdom on MARKET STREET. Read the remaining instructions upon arrival.",
         "STEP 2: As you arrive, have everyone sign the King's honored guest list.",
-        "STEP 3: The shortest and tallest person must take the stage! Put on the wardrobe provided. (Skip if you can't find them.)",         "STEP 4: As a group, decide on one of the performances below — or choose your own:",         "• Preparing a peanut butter & jelly sandwich with no hands",         "• Folding laundry that's soaking wet",         "• Sweeping a floor made of lava",         "• Walking 2 dogs — one tiny and one humungous",         "• Cleaning the royal chamber pot",         "STEP 5: Film your performance and submit the video.",         "📸 Bonus points if the lead actor uses a dramatic medieval accent!",         "Cell service is very poor underground. Take the video on your phone and upload it once you leave the troll market."
+        "STEP 3: The shortest and tallest person must take the stage! Put on the wardrobe provided. (Skip if you can't find them.)",
+        "STEP 4: As a group, decide on one of the performances below — or choose your own:",
+        "• Preparing a peanut butter & jelly sandwich with no hands",
+        "• Folding laundry that's soaking wet",
+        "• Sweeping a floor made of lava",
+        "• Walking 2 dogs — one tiny and one humungous",
+        "• Cleaning the royal chamber pot",
+        "STEP 5: Film your performance and submit the video.",
+        "📸 Bonus points if the lead actor uses a dramatic medieval accent!",
+        "Cell service is very poor underground. Take the video on your phone and upload it once you leave the troll market."
       ]
-    },
+    },,,,
 
     {
-      id: "m15", type: "Photo", control: "photo",
-      title: "Extra, Extra! Read All About It", points: 50,
-      body: [
-        "Lancaster's most well-read man sits at the corner of Steinman Park. This statue is partially made from equipment used to print papers for over 100 years. For that reason, you can read the words written on these newspaper replicas.",
-        "Take a creative photo with this iconic Lancaster City statue.",
-        "TIP: The more creative, the more bonus points!"
-      ]
-    },
-
-    {
-      id: "m2", type: "Photo", control: "photo",
+      id: "m2", type: "Photo", control: "photo", enabled: false,
       title: "A Regular Picasso", points: 50,
       hostBonus: { points: 100, label: "Best drawing bonus (+100, host-awarded at the end)" },
       body: [
@@ -277,7 +301,7 @@ window.HUNT = {
         "5. Submit a photo of the artist with their handiwork.",
         "Submit a group photo with your drawing. Best drawing wins 100 bonus points!"
       ]
-    },
+    },,,,
 
     {
       id: "m3", type: "Video", control: "video",
@@ -289,7 +313,7 @@ window.HUNT = {
         "3. Film your team running to the top and raising their arms in victory.",
         "Bonus points if you make the film in slow motion and add dramatic yelling. Submit your video."
       ]
-    },
+    },,,,
 
     {
       id: "m11", type: "Photo", control: "photo2",
@@ -299,7 +323,7 @@ window.HUNT = {
         "Lancaster's icons aren't just on the streets—they're in the artwork, too. Find one in real life, then track down its artistic match at Lancaster Art Vault.",
         "Submit TWO photos: one of the icon in real life, and one of its artistic match at Lancaster Art Vault."
       ]
-    },
+    },,,,
 
     {
       id: "m4", type: "Text", control: "quiz",
@@ -310,7 +334,7 @@ window.HUNT = {
         "To claim your prize, show your completed mission screen at The Lancaster Sweet Shoppe."
       ]
       /* questions live in doughQuestions below (10 pts each) */
-    },
+    },,,,
 
     {
       id: "m19", type: "Video", control: "video",
@@ -322,7 +346,7 @@ window.HUNT = {
         "STEP 3: Record one person on your team saying the English name, then the Swedish name — to the best of your ability!",
         "Submit the video to complete this mission."
       ]
-    },
+    },,,,
 
     {
       id: "m20", type: "Photo", control: "photo",
@@ -331,7 +355,7 @@ window.HUNT = {
         "Go inside Madcap. Find the saints of Queen Street.",
         "Submit a photo of the closest resemblance to someone on your team."
       ]
-    },
+    },,,,
 
     {
       id: "m21", type: "Text", control: "report",
@@ -346,7 +370,7 @@ window.HUNT = {
       ],
       reportLabel: "Your favorite flavor",
       reportButton: "We did it — claim 50 pts"
-    },
+    },,,,
 
     {
       id: "m22", type: "Photo", control: "reward",

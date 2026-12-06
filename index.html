@@ -353,6 +353,7 @@
       <button id="pwBtn">Sign In to the Hunt →</button>
       <p class="muted center">Your event organizer has the access code.</p>
     </div>
+    <a href="/bingo" style="display:block; text-align:center; margin-top:14px; padding:15px; border-radius:12px; background:linear-gradient(180deg,#a51e28,#7e1420); color:#fff; font-weight:700; font-size:16.5px; text-decoration:none;">🎄 Sardina Holiday Bingo →</a>
     <div class="welcome-foot">POINTS · TEAMS · FINAL SCORES</div>
   </div>
 </section>
@@ -418,7 +419,7 @@
   </div>
   <nav class="bottomnav">
     <button id="navMissions" class="active">🗺️ My Missions</button>
-    <button id="navBoard">🏆 Leaderboard</button>
+    <button id="navBoard" style="display:none">🏆 Leaderboard</button> <!-- Leaderboard hidden Dec 6, 2026 at Kendra's direction: the v1 board is per-device (a team only sees itself), which confuses guests. Re-enable by removing style="display:none". -->
   </nav>
 </section>
 
@@ -520,23 +521,23 @@
     try{
       var raw = localStorage.getItem(DB_KEY);
       if (raw){
-      var d = JSON.parse(raw);
-      if (d && d.version === 2){
-        var fresh = seedDB();
-        d.missions = fresh.missions;
-        d.bingoSquares = fresh.bingoSquares;
-        d.pizzaSlices = fresh.pizzaSlices;
-        d.doughQuestions = fresh.doughQuestions;
-        d.settings.eventName = fresh.settings.eventName;
-        d.settings.welcomeMessage = fresh.settings.welcomeMessage;
-        d.settings.guestPassword = fresh.settings.guestPassword;
-        d.settings.adminPassword = fresh.settings.adminPassword;
-        d.settings.startTimeISO = fresh.settings.startTimeISO;
-        d.settings.endTimeISO = fresh.settings.endTimeISO;
-        saveDB(d);
-        return d;
+        var d = JSON.parse(raw);
+        if (d && d.version === 2){
+          var fresh = seedDB();
+          d.missions = fresh.missions;
+          d.bingoSquares = fresh.bingoSquares;
+          d.pizzaSlices = fresh.pizzaSlices;
+          d.doughQuestions = fresh.doughQuestions;
+          d.settings.eventName = fresh.settings.eventName;
+          d.settings.welcomeMessage = fresh.settings.welcomeMessage;
+          d.settings.guestPassword = fresh.settings.guestPassword;
+          d.settings.adminPassword = fresh.settings.adminPassword;
+          d.settings.startTimeISO = fresh.settings.startTimeISO;
+          d.settings.endTimeISO = fresh.settings.endTimeISO;
+          saveDB(d);
+          return d;
+        }
       }
-    }
     }catch(e){}
     var fresh2 = seedDB(); saveDB(fresh2); return fresh2;
   }
@@ -828,12 +829,12 @@
       return p.getFullYear() * 10000 + (p.getMonth() + 1) * 100 + p.getDate();
     }
     var now = new Date();
-  var start = new Date(DB.settings.startTimeISO);
-  var today = etDayNum(now);
+    var start = new Date(DB.settings.startTimeISO);
+    var today = etDayNum(now);
     var huntDay = etDayNum(start);
     if (today < huntDay) return "before";
-  if (today > huntDay) return "after";
-  return now.getTime() < start.getTime() ? "before" : "day";
+    if (today > huntDay) return "after";
+    return now.getTime() < start.getTime() ? "before" : "day";
   }
   function renderEarly(){
     document.getElementById("earlyEventLabel").textContent = "Your hunt: " + liveDateTimeLabel();
@@ -1034,7 +1035,7 @@
       fb.innerHTML = "<div class='card center'><h2>🏆 You finished every mission!</h2>" +
         "<p>Team <strong>" + esc(t.name) + "</strong></p>" +
         "<div style='font-size:46px;font-weight:800;color:var(--navy);'>" + t.points + " pts</div>" +
-        "<p class='muted'>Keep an eye on the Leaderboard — final scores are announced by your host.</p></div>";
+        "<p class='muted'>Final scores are announced by your host.</p></div>";
       if (!session.celebratedFinish){ session.celebratedFinish = true; saveSession(); setTimeout(confettiCannon, 350); }
     } else fb.innerHTML = "";
   }

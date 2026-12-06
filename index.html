@@ -499,7 +499,7 @@
         endTimeISO: new Date(end).toISOString(),
         status: "open"   // open | live | paused | ended
       },
-      missions: JSON.parse(JSON.stringify(H.missions)),
+      missions: JSON.parse(JSON.stringify(H.missions)).filter(function(m){ return !!m; }),
       bingoSquares: JSON.parse(JSON.stringify(H.bingoSquares)),
       pizzaSlices: JSON.parse(JSON.stringify(H.pizzaSlices)),
       doughQuestions: JSON.parse(JSON.stringify(H.doughQuestions)),
@@ -567,7 +567,7 @@
   function teamById(id){ for (var i=0;i<DB.teams.length;i++) if (DB.teams[i].id===id) return DB.teams[i]; return null; }
   function myTeam(){ return session.teamId ? teamById(session.teamId) : null; }
   function missionById(id){ for (var i=0;i<DB.missions.length;i++) if (DB.missions[i].id===id) return DB.missions[i]; return null; }
-  function visibleMissions(){ return DB.missions.filter(function(m){ return m.enabled !== false; }); }
+  function visibleMissions(){ return DB.missions.filter(function(m){ return !!m && m.enabled !== false; }); }
   function missionIndex(id){ for (var i=0;i<DB.missions.length;i++) if (DB.missions[i].id===id) return i; return -1; }
   function submissionsFor(teamId, missionId){
     return DB.submissions.filter(function(s){ return s.teamId===teamId && (!missionId || s.missionId===missionId); });
